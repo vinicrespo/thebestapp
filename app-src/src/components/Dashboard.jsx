@@ -79,15 +79,15 @@ const Dashboard = () => {
 
   const APP_UPDATES = [
     {
-      id: 'photo-journal',
-      date: 'Nov 9',
+      id: 'meal-planner',
+      date: 'Nov 14',
       tag: 'NEW',
-      tagColor: 'bg-violet-100 text-violet-700',
-      title: 'Photo Journal',
-      desc: 'Track your visual transformation with progress photos. Take weekly snapshots, compare side by side, and see how far you\'ve come.',
-      action: () => navigate('/photos'),
-      actionLabel: 'Start Your Photo Journal',
-      icon: <Camera size={16} className="text-violet-600" />,
+      tagColor: 'bg-orange-100 text-orange-700',
+      title: 'Meal Planner',
+      desc: 'Alkaline-friendly meals planned for you — breakfast, lunch, dinner & snacks. New menu every week, swap any meal, and auto-generate your shopping list.',
+      action: () => navigate('/meals'),
+      actionLabel: 'See This Week\'s Meals',
+      icon: <UtensilsCrossed size={16} className="text-orange-600" />,
     },
   ];
 
