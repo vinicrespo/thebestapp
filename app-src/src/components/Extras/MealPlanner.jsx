@@ -235,40 +235,42 @@ const MealPlanner = () => {
 
       {/* Shopping List Modal */}
       {showShoppingList && (
-        <div className="fixed inset-0 z-[90] bg-black/50 flex items-end justify-center animate-fade-in" onClick={() => setShowShoppingList(false)}>
-          <div className="bg-white rounded-t-3xl w-full max-w-md max-h-[80vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
-            <div className="sticky top-0 bg-white px-5 pt-5 pb-3 border-b border-gray-100 flex items-center justify-between">
-              <div>
-                <h3 className="font-bold text-gray-900 text-lg">Shopping List</h3>
-                <p className="text-xs text-gray-500">All ingredients for this week</p>
-              </div>
-              <button onClick={() => setShowShoppingList(false)} className="p-2 rounded-full hover:bg-gray-100">
-                <X size={20} className="text-gray-400" />
-              </button>
-            </div>
-            <div className="p-5 space-y-4">
-              {Object.entries(shoppingList).map(([cat, items]) => items.length > 0 && (
-                <div key={cat}>
-                  <p className={`text-xs font-bold uppercase tracking-widest mb-2 ${catColors[cat]}`}>{catLabels[cat]}</p>
-                  <div className="space-y-1">
-                    {items.map((item, idx) => {
-                      const key = `${cat}_${idx}`;
-                      return (
-                        <button
-                          key={key}
-                          onClick={() => setCheckedItems(prev => ({ ...prev, [key]: !prev[key] }))}
-                          className={`w-full flex items-center p-2 rounded-lg transition-all text-left ${checkedItems[key] ? 'bg-gray-50 line-through text-gray-300' : 'bg-white text-gray-700'}`}
-                        >
-                          <div className={`w-5 h-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 mr-2.5 transition-all ${checkedItems[key] ? 'bg-[#6B3FA0] border-[#6B3FA0]' : 'border-gray-300'}`}>
-                            {checkedItems[key] && <Check size={12} className="text-white" />}
-                          </div>
-                          <span className="text-xs">{item}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
+        <div className="fixed inset-0 z-[90] bg-black/50 animate-fade-in" onClick={() => setShowShoppingList(false)}>
+          <div className="absolute inset-x-0 bottom-0 mx-auto max-w-md flex flex-col" style={{ maxHeight: '80vh' }} onClick={e => e.stopPropagation()}>
+            <div className="bg-white rounded-t-3xl flex flex-col overflow-hidden" style={{ maxHeight: '80vh' }}>
+              <div className="px-5 pt-5 pb-3 border-b border-gray-100 flex items-center justify-between flex-shrink-0">
+                <div>
+                  <h3 className="font-bold text-gray-900 text-lg">Shopping List</h3>
+                  <p className="text-xs text-gray-500">All ingredients for this week</p>
                 </div>
-              ))}
+                <button onClick={() => setShowShoppingList(false)} className="p-2 rounded-full hover:bg-gray-100">
+                  <X size={20} className="text-gray-400" />
+                </button>
+              </div>
+              <div className="p-5 space-y-4 overflow-y-auto flex-1">
+                {Object.entries(shoppingList).map(([cat, items]) => items.length > 0 && (
+                  <div key={cat}>
+                    <p className={`text-xs font-bold uppercase tracking-widest mb-2 ${catColors[cat]}`}>{catLabels[cat]}</p>
+                    <div className="space-y-1">
+                      {items.map((item, idx) => {
+                        const key = `${cat}_${idx}`;
+                        return (
+                          <button
+                            key={key}
+                            onClick={() => setCheckedItems(prev => ({ ...prev, [key]: !prev[key] }))}
+                            className={`w-full flex items-center p-2 rounded-lg transition-all text-left ${checkedItems[key] ? 'bg-gray-50 line-through text-gray-300' : 'bg-white text-gray-700'}`}
+                          >
+                            <div className={`w-5 h-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 mr-2.5 transition-all ${checkedItems[key] ? 'bg-[#6B3FA0] border-[#6B3FA0]' : 'border-gray-300'}`}>
+                              {checkedItems[key] && <Check size={12} className="text-white" />}
+                            </div>
+                            <span className="text-xs">{item}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
