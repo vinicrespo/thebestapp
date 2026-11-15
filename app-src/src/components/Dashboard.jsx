@@ -84,7 +84,7 @@ const Dashboard = () => {
       tag: 'NEW',
       tagColor: 'bg-orange-100 text-orange-700',
       title: 'Meal Planner',
-      desc: 'Alkaline-friendly meals planned for you — breakfast, lunch, dinner & snacks. New menu every week, swap any meal, and auto-generate your shopping list.',
+      desc: 'Alkaline-friendly meals planned for you — breakfast, lunch, dinner & snacks. New menu every week with recipes and ingredients. Swap any meal you don\'t like.',
       action: () => navigate('/meals'),
       actionLabel: 'See This Week\'s Meals',
       icon: <UtensilsCrossed size={16} className="text-orange-600" />,

@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
-import { ChevronLeft, ChevronDown, ChevronUp, Shuffle, ShoppingCart, Clock, UtensilsCrossed, Coffee, Sun, Moon as MoonIcon, Apple, X, Check } from 'lucide-react';
+import React, { useState } from 'react';
+import { ChevronLeft, ChevronDown, ChevronUp, Shuffle, Clock, UtensilsCrossed, Coffee, Sun, Moon as MoonIcon, Apple } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const STORAGE_KEY = 'alkalean_meal_swaps';
@@ -70,29 +70,12 @@ const SLOT_META = [
 
 const PRIMES = [1, 3, 5, 7];
 
-const SHOP_CATEGORIES = {
-  produce: ['spinach','kale','avocado','banana','mango','cucumber','carrot','celery','broccoli','zucchini','bell pepper','tomato','cherry tomato','asparagus','sweet potato','mushroom','portobello','onion','lettuce','apple','blueberr','raspberr','kiwi','lemon','lime','ginger','jalapeño','green onion','snap pea','mint','dill','basil','cilantro','rosemary','sprout','greens'],
-  protein: ['chicken','salmon','fish','turkey','tofu','egg','chickpea','lentil','black bean'],
-  pantry: ['quinoa','oat','rice','farro','buckwheat','almond flour','tortilla','bread','olive oil','coconut oil','sesame oil','coconut aminos','vinegar','balsamic','maple syrup','honey','tahini','hummus','salsa','marinara','curry paste','coconut milk','almond milk','coconut yogurt','chia','flax','hemp','pumpkin seed','sunflower seed','walnut','almond','cashew','pine nut','cacao','goji','coconut flake','cranberr','granola','sesame seed'],
-  dairy: ['feta','goat cheese','yogurt'],
-};
-
-const categorize = (ingredient) => {
-  const lower = ingredient.toLowerCase();
-  for (const [cat, keywords] of Object.entries(SHOP_CATEGORIES)) {
-    if (keywords.some(k => lower.includes(k))) return cat;
-  }
-  return 'pantry';
-};
-
 const MealPlanner = () => {
   const navigate = useNavigate();
   const weekNum = getWeekNum();
   const [selectedDay, setSelectedDay] = useState(new Date().getDay() === 0 ? 6 : new Date().getDay() - 1);
   const [expandedSlot, setExpandedSlot] = useState(null);
-  const [showShoppingList, setShowShoppingList] = useState(false);
   const [swaps, setSwaps] = useState(getSwaps);
-  const [checkedItems, setCheckedItems] = useState({});
 
   const getMealIndex = (dayIdx, slotIdx) => {
     const swapKey = `${weekNum}_${dayIdx}_${slotIdx}`;
@@ -110,34 +93,6 @@ const MealPlanner = () => {
     setSwaps(updated);
     saveSwaps(updated);
   };
-
-  const weekMeals = useMemo(() => {
-    const meals = [];
-    for (let d = 0; d < 7; d++) {
-      meals.push(SLOT_META.map((_, s) => getMeal(d, s)));
-    }
-    return meals;
-  }, [weekNum, swaps]);
-
-  const shoppingList = useMemo(() => {
-    const allIngredients = {};
-    weekMeals.forEach(dayMeals => {
-      dayMeals.forEach(meal => {
-        meal.ingredients.forEach(ing => {
-          const key = ing.toLowerCase();
-          if (!allIngredients[key]) allIngredients[key] = ing;
-        });
-      });
-    });
-    const grouped = { produce: [], protein: [], pantry: [], dairy: [] };
-    Object.values(allIngredients).forEach(ing => {
-      grouped[categorize(ing)].push(ing);
-    });
-    return grouped;
-  }, [weekMeals]);
-
-  const catLabels = { produce: 'Produce', protein: 'Protein', pantry: 'Pantry & Grains', dairy: 'Dairy & Alt' };
-  const catColors = { produce: 'text-green-600', protein: 'text-red-500', pantry: 'text-amber-600', dairy: 'text-blue-500' };
 
   return (
     <div className="p-5 pb-24">
@@ -223,58 +178,6 @@ const MealPlanner = () => {
           );
         })}
       </div>
-
-      {/* Shopping List Button */}
-      <button
-        onClick={() => setShowShoppingList(true)}
-        className="w-full mt-5 bg-[#D4874D] text-white font-semibold py-3.5 rounded-xl flex items-center justify-center space-x-2 hover:bg-[#C07A44] transition-colors"
-      >
-        <ShoppingCart size={18} />
-        <span>Weekly Shopping List</span>
-      </button>
-
-      {/* Shopping List Modal */}
-      {showShoppingList && (
-        <div className="fixed inset-0 z-[90] bg-black/50 animate-fade-in" onClick={() => setShowShoppingList(false)}>
-          <div className="absolute inset-x-0 bottom-0 mx-auto max-w-md flex flex-col" style={{ maxHeight: '80vh' }} onClick={e => e.stopPropagation()}>
-            <div className="bg-white rounded-t-3xl flex flex-col overflow-hidden" style={{ maxHeight: '80vh' }}>
-              <div className="px-5 pt-5 pb-3 border-b border-gray-100 flex items-center justify-between flex-shrink-0">
-                <div>
-                  <h3 className="font-bold text-gray-900 text-lg">Shopping List</h3>
-                  <p className="text-xs text-gray-500">All ingredients for this week</p>
-                </div>
-                <button onClick={() => setShowShoppingList(false)} className="p-2 rounded-full hover:bg-gray-100">
-                  <X size={20} className="text-gray-400" />
-                </button>
-              </div>
-              <div className="p-5 space-y-4 overflow-y-auto flex-1">
-                {Object.entries(shoppingList).map(([cat, items]) => items.length > 0 && (
-                  <div key={cat}>
-                    <p className={`text-xs font-bold uppercase tracking-widest mb-2 ${catColors[cat]}`}>{catLabels[cat]}</p>
-                    <div className="space-y-1">
-                      {items.map((item, idx) => {
-                        const key = `${cat}_${idx}`;
-                        return (
-                          <button
-                            key={key}
-                            onClick={() => setCheckedItems(prev => ({ ...prev, [key]: !prev[key] }))}
-                            className={`w-full flex items-center p-2 rounded-lg transition-all text-left ${checkedItems[key] ? 'bg-gray-50 line-through text-gray-300' : 'bg-white text-gray-700'}`}
-                          >
-                            <div className={`w-5 h-5 rounded-md border-2 flex items-center justify-center flex-shrink-0 mr-2.5 transition-all ${checkedItems[key] ? 'bg-[#6B3FA0] border-[#6B3FA0]' : 'border-gray-300'}`}>
-                              {checkedItems[key] && <Check size={12} className="text-white" />}
-                            </div>
-                            <span className="text-xs">{item}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Tip */}
       <div className="mt-5 bg-purple-50 rounded-2xl p-4 border border-purple-100">
