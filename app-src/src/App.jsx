@@ -17,6 +17,7 @@ import DiagnosticQuiz from './components/Extras/DiagnosticQuiz';
 import WeeklyChallenge from './components/Extras/WeeklyChallenge';
 import PhotoJournal from './components/Extras/PhotoJournal';
 import MealPlanner from './components/Extras/MealPlanner';
+import UpdatePage from './components/Extras/UpdatePage';
 import FeaturesList from './components/FeaturesList';
 import BottomNav from './components/Layout/BottomNav';
 import ChatBot from './components/ChatBot';
@@ -68,6 +69,7 @@ const App = () => {
                 <Route path="/photos" element={<PhotoJournal />} />
                 <Route path="/meals" element={<MealPlanner />} />
                 <Route path="/features" element={<FeaturesList />} />
+                <Route path="/update/:slug" element={<UpdatePage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </>
             )}

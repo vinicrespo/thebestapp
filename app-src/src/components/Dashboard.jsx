@@ -4,6 +4,7 @@ import { getDailyProtocol, getMotivationalQuote, PHASES, BADGES, DID_YOU_KNOW } 
 import { CheckCircle2, Circle, Flame, Calendar as CalendarIcon, Check, Droplets, Activity, Heart, ArrowRight, Award, Sparkles, BookOpen, ShoppingCart, Moon, UtensilsCrossed, ChevronDown, ChevronUp, HelpCircle, X, Zap, RefreshCw, Megaphone, ClipboardCheck, LayoutGrid, Trophy, Camera } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Confetti from './Confetti';
+import { getLatestUpdate as getLatestScheduledUpdate } from '../data/updateSchedule';
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -77,21 +78,19 @@ const Dashboard = () => {
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Good Morning' : hour < 18 ? 'Good Afternoon' : 'Good Evening';
 
-  const APP_UPDATES = [
-    {
-      id: 'meal-planner',
-      date: 'Nov 14',
-      tag: 'NEW',
-      tagColor: 'bg-orange-100 text-orange-700',
-      title: 'Meal Planner',
-      desc: 'Alkaline-friendly meals planned for you — breakfast, lunch, dinner & snacks. New menu every week with recipes and ingredients. Swap any meal you don\'t like.',
-      action: () => navigate('/meals'),
-      actionLabel: 'See This Week\'s Meals',
-      icon: <UtensilsCrossed size={16} className="text-orange-600" />,
-    },
-  ];
+  const scheduledLatest = getLatestScheduledUpdate();
+  const APP_UPDATES = scheduledLatest ? [{
+    id: scheduledLatest.id,
+    date: new Date(scheduledLatest.release).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+    tag: 'NEW',
+    tagColor: 'bg-orange-100 text-orange-700',
+    title: scheduledLatest.title,
+    desc: scheduledLatest.desc,
+    action: () => navigate(`/update/${scheduledLatest.id}`),
+    actionLabel: 'Check It Out',
+  }] : [];
 
-  const latestUpdate = !dismissedUpdates.includes(APP_UPDATES[0].id) ? APP_UPDATES[0] : null;
+  const latestUpdate = APP_UPDATES.length > 0 && !dismissedUpdates.includes(APP_UPDATES[0].id) ? APP_UPDATES[0] : null;
 
   const dismissUpdate = (id) => {
     const next = [...dismissedUpdates, id];
