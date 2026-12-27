@@ -4,7 +4,7 @@ import { getDailyProtocol, getMotivationalQuote, PHASES, BADGES, DID_YOU_KNOW } 
 import { CheckCircle2, Circle, Flame, Calendar as CalendarIcon, Check, Droplets, Activity, Heart, ArrowRight, Award, Sparkles, BookOpen, ShoppingCart, Moon, UtensilsCrossed, ChevronDown, ChevronUp, HelpCircle, X, Zap, RefreshCw, Megaphone, ClipboardCheck, LayoutGrid, Trophy, Camera } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Confetti from './Confetti';
-import { getLatestUpdate as getLatestScheduledUpdate } from '../data/updateSchedule';
+import { getLatestUpdate as getLatestScheduledUpdate, getNextUpdate } from '../data/updateSchedule';
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -106,11 +106,26 @@ const Dashboard = () => {
     <div className="pb-8">
       <Confetti show={showConfetti} onComplete={() => setShowConfetti(false)} />
 
-      {/* Top Bar — Updated Weekly */}
-      <div className="bg-gradient-to-r from-[#6B3FA0] to-[#5A2E8E] px-4 py-2.5 flex items-center justify-center space-x-2">
-        <RefreshCw size={13} className="text-white/80" />
-        <p className="text-[11px] text-white font-semibold tracking-wide">New updates being validated by specialists</p>
-      </div>
+      {/* Top Bar — Next Update Announcement */}
+      {(() => {
+        const next = getNextUpdate();
+        if (next) {
+          const d = new Date(next.release + 'T00:00:00');
+          const label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+          return (
+            <div className="bg-gradient-to-r from-[#6B3FA0] to-[#5A2E8E] px-4 py-2.5 flex items-center justify-center space-x-2">
+              <Sparkles size={13} className="text-amber-300" />
+              <p className="text-[11px] text-white font-semibold tracking-wide">Next update {label}: {next.title}</p>
+            </div>
+          );
+        }
+        return (
+          <div className="bg-gradient-to-r from-[#6B3FA0] to-[#5A2E8E] px-4 py-2.5 flex items-center justify-center space-x-2">
+            <RefreshCw size={13} className="text-white/80" />
+            <p className="text-[11px] text-white font-semibold tracking-wide">All updates delivered — Thank you!</p>
+          </div>
+        );
+      })()}
 
       {newBadge && (
         <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/30 animate-fade-in" onClick={() => setNewBadge(null)}>

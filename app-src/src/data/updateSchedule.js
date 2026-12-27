@@ -990,6 +990,12 @@ export function getLatestUpdate() {
   return released.length > 0 ? released[released.length - 1] : null;
 }
 
+export function getNextUpdate() {
+  const now = new Date();
+  now.setHours(23, 59, 59);
+  return UPDATES.find(u => new Date(u.release) > now) || null;
+}
+
 export function getUpdatesByMonth() {
   const now = new Date();
   now.setHours(23, 59, 59);
