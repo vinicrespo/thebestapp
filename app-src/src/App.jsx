@@ -53,8 +53,9 @@ const App = () => {
   return (
     <Router basename="/app">
       <ScrollToTop />
-      <div className="min-h-screen bg-[#F9F7FC] flex flex-col max-w-md mx-auto shadow-xl relative">
-        <div className="flex-1 overflow-y-auto pb-20">
+      <div className="min-h-screen bg-[#F9F7FC] flex flex-col max-w-md mx-auto shadow-xl relative pt-[env(safe-area-inset-top)]">
+        <div aria-hidden="true" className="fixed top-0 inset-x-0 h-[env(safe-area-inset-top)] bg-[#F9F7FC] z-40" />
+        <div className="flex-1 overflow-x-clip pb-[calc(5rem+env(safe-area-inset-bottom))]">
           <Routes>
             {!isAuthenticated ? (
               <Route path="*" element={<Auth onLogin={() => setIsAuthenticated(true)} />} />

@@ -168,7 +168,7 @@ const Accelerator = () => {
         <p className="text-sm text-gray-500 mb-3">7 daily actions, 60 days</p>
       </div>
 
-      <div className="sticky top-0 z-30 bg-[#F9F7FC]/95 backdrop-blur-sm px-5 py-2">
+      <div className="sticky top-[env(safe-area-inset-top)] z-30 bg-[#F9F7FC]/95 backdrop-blur-sm px-5 py-2">
         <div role="tablist" className="flex bg-[#ECE6F6] rounded-2xl p-1">
           {TABS.map(([id, label]) => (
             <button key={id} role="tab" aria-selected={tab === id} onClick={() => { setTab(id); window.scrollTo(0, 0); }} className={`flex-1 min-h-[44px] rounded-xl text-[13px] font-bold transition-colors ${tab === id ? 'bg-white text-[#6B3FA0] shadow-sm' : 'text-gray-600'}`}>{label}</button>

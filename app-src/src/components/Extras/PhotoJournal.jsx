@@ -125,7 +125,7 @@ const PhotoJournal = () => {
       {selectedPhoto && (
         <div className="fixed inset-0 z-[90] bg-black/90 flex flex-col items-center justify-center animate-fade-in" onClick={() => setSelectedPhoto(null)}>
           <div className="relative max-w-sm mx-4 w-full" onClick={e => e.stopPropagation()}>
-            <img src={photoById(selectedPhoto)?.data} alt="" className="w-full rounded-2xl" />
+            <img src={photoById(selectedPhoto)?.data} alt="" className="w-full max-h-[80dvh] object-contain rounded-2xl" />
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 rounded-b-2xl">
               <p className="text-white font-bold text-sm">{formatDate(photoById(selectedPhoto)?.date)}</p>
               <p className="text-white/60 text-xs capitalize">{photoById(selectedPhoto)?.label} view</p>

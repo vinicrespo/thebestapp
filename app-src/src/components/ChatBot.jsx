@@ -395,7 +395,7 @@ const ChatBot = () => {
 
       {isOpen && (
         <div className="fixed inset-0 z-[100] bg-white flex flex-col animate-slide-up max-w-md mx-auto">
-          <div className="bg-[#6B3FA0] text-white px-5 py-4 flex items-center justify-between flex-shrink-0">
+          <div className="bg-[#6B3FA0] text-white px-5 pb-4 pt-[calc(1rem+env(safe-area-inset-top))] flex items-center justify-between flex-shrink-0">
             <div className="flex items-center space-x-3">
               <div className="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center">
                 <MessageCircle size={18} />
@@ -441,13 +441,13 @@ const ChatBot = () => {
             <div ref={messagesEndRef} />
           </div>
 
-          <form onSubmit={handleTextSubmit} className="border-t border-gray-200 bg-white p-3 flex items-center space-x-2 flex-shrink-0">
+          <form onSubmit={handleTextSubmit} className="border-t border-gray-200 bg-white px-3 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex items-center space-x-2 flex-shrink-0">
             <input
               type="text"
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder="Type your question..."
-              className="flex-1 bg-gray-50 border border-gray-200 rounded-full px-4 py-2.5 text-sm focus:outline-none focus:border-[#6B3FA0]"
+              className="flex-1 min-w-0 bg-gray-50 border border-gray-200 rounded-full px-4 py-2.5 text-sm focus:outline-none focus:border-[#6B3FA0]"
             />
             <button type="submit" className="bg-[#6B3FA0] text-white p-2.5 rounded-full hover:bg-[#5A2E8E] transition-colors flex-shrink-0">
               <Send size={16} />

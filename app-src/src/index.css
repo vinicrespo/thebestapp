@@ -26,6 +26,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* iPhone zooms the whole page in when a focused field is under 16px */
+input.text-sm, input.text-xs,
+textarea.text-sm, textarea.text-xs,
+select.text-sm, select.text-xs {
+  font-size: 16px;
+}
+
 ::-webkit-scrollbar {
   width: 0px;
   background: transparent;
