@@ -244,7 +244,7 @@ const WeeklyChallenge = () => {
                       {day.task}
                     </p>
                     {isToday && !isCompleted && (
-                      <span className="text-[8px] font-bold uppercase tracking-widest bg-[#D4874D] text-white px-1.5 py-0.5 rounded-full flex-shrink-0">Today</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest bg-[#D4874D] text-white px-1.5 py-0.5 rounded-full flex-shrink-0">Today</span>
                     )}
                   </div>
                   <p className="text-[11px] text-gray-500 mt-1 leading-relaxed">{day.tip}</p>

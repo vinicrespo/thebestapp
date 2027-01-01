@@ -220,7 +220,7 @@ const PhotoJournal = () => {
                     <img src={photo.data} alt="" className="w-full h-full object-cover" />
                     <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-1.5">
                       <p className="text-[11px] text-white font-bold">{formatDate(photo.date)}</p>
-                      <p className="text-[8px] text-white/60 capitalize">{photo.label}</p>
+                      <p className="text-[10px] text-white/60 capitalize">{photo.label}</p>
                     </div>
                   </button>
                 ))}
@@ -303,12 +303,12 @@ const PhotoJournal = () => {
                 >
                   <img src={photo.data} alt="" className="w-full h-full object-cover" />
                   {(isA || isB) && (
-                    <div className={`absolute top-1 right-1 w-5 h-5 rounded-full flex items-center justify-center text-[8px] font-bold text-white ${isA ? 'bg-[#6B3FA0]' : 'bg-[#D4874D]'}`}>
+                    <div className={`absolute top-1 right-1 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold text-white ${isA ? 'bg-[#6B3FA0]' : 'bg-[#D4874D]'}`}>
                       {isA ? 'B' : 'A'}
                     </div>
                   )}
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-1">
-                    <p className="text-[8px] text-white font-bold">{formatDate(photo.date)}</p>
+                    <p className="text-[10px] text-white font-bold">{formatDate(photo.date)}</p>
                   </div>
                 </button>
               );

@@ -173,7 +173,7 @@ const ProgressTracker = () => {
               value={currentWeight}
               onChange={(e) => setCurrentWeight(e.target.value)}
               placeholder="Enter weight..."
-              className="flex-1 bg-white/10 border border-white/10 text-white placeholder-gray-500 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#D4874D] font-medium"
+              className="flex-1 min-w-0 bg-white/10 border border-white/10 text-white placeholder-gray-400 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#D4874D] font-medium"
             />
             <button
               type="submit"

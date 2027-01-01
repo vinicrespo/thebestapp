@@ -36,8 +36,8 @@ const FeaturesList = () => {
                   <Icon size={20} className={item.iconColor} />
                 </div>
                 <div className="flex-1 text-left ml-3 min-w-0">
-                  <p className="text-sm font-bold text-gray-900 truncate">{item.title}</p>
-                  <p className="text-[11px] text-gray-500 mt-0.5 line-clamp-1">{item.desc}</p>
+                  <p className="text-sm font-bold text-gray-900 leading-snug">{item.title}</p>
+                  <p className="text-xs text-gray-500 mt-0.5 leading-snug">{item.desc}</p>
                 </div>
                 <ArrowRight size={16} className="text-gray-300 flex-shrink-0 ml-2" />
               </button>
@@ -61,10 +61,10 @@ const FeaturesList = () => {
                   </div>
                   <div className="flex-1 text-left ml-3 min-w-0">
                     <div className="flex items-center space-x-2">
-                      <p className="text-sm font-bold text-gray-900 truncate">{item.title}</p>
-                      {isNew && <span className="text-[8px] font-bold uppercase tracking-widest bg-[#6B3FA0] text-white px-1.5 py-0.5 rounded-full flex-shrink-0">NEW</span>}
+                      <p className="text-sm font-bold text-gray-900 leading-snug">{item.title}</p>
+                      {isNew && <span className="text-[10px] font-bold uppercase tracking-widest bg-[#6B3FA0] text-white px-1.5 py-0.5 rounded-full flex-shrink-0">NEW</span>}
                     </div>
-                    <p className="text-[11px] text-gray-500 mt-0.5 line-clamp-1">{item.desc}</p>
+                    <p className="text-xs text-gray-500 mt-0.5 leading-snug">{item.desc}</p>
                   </div>
                   <ArrowRight size={16} className="text-gray-300 flex-shrink-0 ml-2" />
                 </button>

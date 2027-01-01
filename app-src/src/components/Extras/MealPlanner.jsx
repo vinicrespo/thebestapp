@@ -139,7 +139,7 @@ const MealPlanner = () => {
                 </div>
                 <div className="flex-1 text-left ml-3 min-w-0">
                   <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">{slot.label}</p>
-                  <p className="text-sm font-bold text-gray-900 truncate">{meal.name}</p>
+                  <p className="text-sm font-bold text-gray-900 leading-snug">{meal.name}</p>
                 </div>
                 <div className="flex items-center space-x-2 flex-shrink-0 ml-2">
                   <span className="text-[11px] text-gray-500 flex items-center"><Clock size={10} className="mr-0.5" />{meal.time}</span>
