@@ -132,7 +132,7 @@ const Onboarding = ({ onComplete }) => {
               </div>
               <div className="flex space-x-3">
                 <div className="flex-1">
-                  <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5 tracking-wider">Current Weight ({unitSystem === 'metric' ? 'kg' : 'lbs'})</label>
+                  <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5 tracking-wider">Weight now ({unitSystem === 'metric' ? 'kg' : 'lbs'})</label>
                   <input
                     type="number"
                     value={formData.weight}
@@ -143,7 +143,7 @@ const Onboarding = ({ onComplete }) => {
                   />
                 </div>
                 <div className="flex-1">
-                  <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5 tracking-wider">Goal Weight ({unitSystem === 'metric' ? 'kg' : 'lbs'})</label>
+                  <label className="block text-xs font-semibold text-gray-500 uppercase mb-1.5 tracking-wider">Goal ({unitSystem === 'metric' ? 'kg' : 'lbs'})</label>
                   <input
                     type="number"
                     value={formData.goalWeight}
@@ -211,7 +211,7 @@ const Onboarding = ({ onComplete }) => {
               ))}
             </div>
 
-            <p className="text-center text-xs text-gray-400 mb-4">You can skip this step — it's optional</p>
+            <p className="text-center text-xs text-gray-500 mb-4">You can skip this step — it's optional</p>
 
             <div className="flex space-x-3">
               <button type="button" onClick={() => setStep(2)} className="py-3.5 px-6 rounded-xl border border-gray-200 text-gray-500 font-semibold">

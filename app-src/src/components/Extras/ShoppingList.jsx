@@ -71,7 +71,7 @@ const ShoppingList = () => {
                   <p className={`text-sm font-semibold ${checked[item.item] ? 'text-gray-400 line-through' : 'text-gray-800'}`}>
                     {item.item}
                   </p>
-                  <p className="text-xs text-gray-400 mt-0.5">{item.note}</p>
+                  <p className="text-xs text-gray-500 mt-0.5">{item.note}</p>
                 </div>
               </button>
             ))}

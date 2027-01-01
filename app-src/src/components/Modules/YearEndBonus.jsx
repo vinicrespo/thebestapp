@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { getYearEndDayContent, YEAR_END_MONTHS } from '../../utils/yearEndBonus';
+import { getYearEndDayContent, getYearEndMonths, isYearEndSeason } from '../../utils/yearEndBonus';
 import { ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Check, Target, Calendar, Star, Gift } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { localDate } from '../../utils/storage';
 
 const STORAGE_KEY = 'alkalean_yearend_progress';
 
@@ -24,7 +25,7 @@ const YearEndBonus = () => {
   useEffect(() => {
     const progress = getYEProgress();
     setCompletedDays(progress.completed || []);
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDate();
     if (progress.lastDate !== today) {
       const newDay = Math.min((progress.day || 0) + 1, totalDays);
       setSelectedDay(newDay);
@@ -59,9 +60,9 @@ const YearEndBonus = () => {
       <div className="mb-5">
         <div className="flex items-center space-x-2 mb-1">
           <Gift size={24} className="text-red-500" />
-          <h1 className="text-2xl font-bold text-gray-900">Year-End Bonus</h1>
+          <h1 className="text-2xl font-bold text-gray-900">{isYearEndSeason() ? 'Year-End Bonus' : '97-Day Finish Line'}</h1>
         </div>
-        <p className="text-gray-500 text-sm">Your 97-Day Finish Line Protocol (Oct-Dec)</p>
+        <p className="text-gray-500 text-sm">One mission a day for 97 days</p>
       </div>
 
       {/* Month Progress */}
@@ -73,15 +74,15 @@ const YearEndBonus = () => {
               <span className="text-2xl">{content.month.icon}</span>
               <div>
                 <h2 className="font-bold text-red-400 text-sm">{content.month.name}</h2>
-                <p className="text-[10px] text-gray-400">Day {selectedDay} of {totalDays}</p>
+                <p className="text-[11px] text-gray-300">Day {selectedDay} of {totalDays}</p>
               </div>
             </div>
-            <span className="text-xs font-bold text-gray-500">{completedCount}/{totalDays}</span>
+            <span className="text-xs font-bold text-gray-300">{completedCount}/{totalDays}</span>
           </div>
           <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden">
             <div className="bg-gradient-to-r from-red-500 to-green-500 h-full rounded-full transition-all duration-700" style={{ width: `${(completedCount / totalDays) * 100}%` }} />
           </div>
-          <p className="text-xs text-gray-400 mt-3 leading-relaxed">{content.month.desc}</p>
+          <p className="text-xs text-gray-300 mt-3 leading-relaxed">{content.month.desc}</p>
         </div>
       </div>
 
@@ -93,7 +94,7 @@ const YearEndBonus = () => {
         </button>
         {showMonths && (
           <div className="px-4 pb-4 space-y-2">
-            {YEAR_END_MONTHS.map((month, i) => {
+            {getYearEndMonths().map((month, i) => {
               const ranges = [[1,31],[32,61],[62,97]];
               const isActive = selectedDay >= ranges[i][0] && selectedDay <= ranges[i][1];
               const isDone = selectedDay > ranges[i][1];
@@ -119,7 +120,7 @@ const YearEndBonus = () => {
         </button>
         <div className="text-center">
           <span className="text-2xl font-black text-gray-900">Day {selectedDay}</span>
-          <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">{content.month.name.split(':')[0]}</p>
+          <p className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">{content.month.name.split(':')[0]}</p>
         </div>
         <button onClick={() => setSelectedDay(d => Math.min(totalDays, d + 1))} disabled={selectedDay >= totalDays} className="p-2 rounded-full hover:bg-gray-100 disabled:opacity-30">
           <ChevronRight size={20} className="text-gray-600" />
@@ -168,19 +169,19 @@ const YearEndBonus = () => {
 
       {/* Streak Info */}
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-        <h3 className="font-bold text-gray-900 text-sm mb-3">Your Year-End Stats</h3>
+        <h3 className="font-bold text-gray-900 text-sm mb-3">Your Stats</h3>
         <div className="grid grid-cols-3 gap-3">
           <div className="text-center p-3 bg-red-50 rounded-xl">
             <p className="text-2xl font-black text-red-600">{completedCount}</p>
-            <p className="text-[10px] text-gray-500 font-bold uppercase">Days Done</p>
+            <p className="text-[11px] text-gray-500 font-bold uppercase">Days Done</p>
           </div>
           <div className="text-center p-3 bg-amber-50 rounded-xl">
             <p className="text-2xl font-black text-amber-600">{totalDays - completedCount}</p>
-            <p className="text-[10px] text-gray-500 font-bold uppercase">Remaining</p>
+            <p className="text-[11px] text-gray-500 font-bold uppercase">Remaining</p>
           </div>
           <div className="text-center p-3 bg-green-50 rounded-xl">
             <p className="text-2xl font-black text-green-600">{Math.round((completedCount / totalDays) * 100)}%</p>
-            <p className="text-[10px] text-gray-500 font-bold uppercase">Complete</p>
+            <p className="text-[11px] text-gray-500 font-bold uppercase">Complete</p>
           </div>
         </div>
       </div>

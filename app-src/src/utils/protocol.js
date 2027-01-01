@@ -31,7 +31,7 @@ export const getDailyProtocol = (currentDay, profile) => {
         { phase: "Rejuvenation", recipe: "1 tbsp Flaxseed (ground) in water or yogurt.", tip: "Day 26: High in lignans to balance estrogen dominance naturally." },
         { phase: "Rejuvenation", recipe: "Cranberry Juice (100% pure, 2oz).", tip: "Day 27: Prevents bad bacteria from adhering to the urinary and digestive tracts." },
         { phase: "Rejuvenation", recipe: "Rooibos Tea.", tip: "Day 28: Caffeine-free and packed with Aspalathin, reducing stress-related fat storage." },
-        { phase: "Rejuvenation", recipe: "1/2 tsp Ashwagandha powder in warm milk/water.", tip: "Day 29: Deeply restores the adrenal glands and thyroid function." },
+        { phase: "Rejuvenation", recipe: "1/4 tsp Ashwagandha powder in warm milk/water. Prefer to skip it? Have chamomile tea instead.", tip: "Day 29: Traditionally used to unwind in the evening. Have it an hour before bed." },
         { phase: "Rejuvenation", recipe: "Ultimate Reset: 1/2 tsp Baking Soda + Lemon + Ginger.", tip: "Day 30. Congratulations! You've achieved a full biological reset." }
     ];
 
@@ -53,12 +53,10 @@ export const getDailyProtocol = (currentDay, profile) => {
 
 export const getHormonalCalculator = (weight, age, units = 'imperial') => {
     const weightInLbs = units === 'metric' ? weight / 0.453592 : weight;
-    const baseDosage = weightInLbs > 160 ? 1.2 : 0.8;
-    const ageMultiplier = age > 45 ? 1.5 : 1.1;
-    const finalDose = (baseDosage * ageMultiplier).toFixed(1);
+    const macaDose = weightInLbs > 160 ? '1 tsp' : '1/2 tsp';
 
     const displayW = units === 'metric' ? `${Number(weight).toFixed(1)} kg` : `${weight} lbs`;
-    return `Based on your profile (Age: ${age}, Weight: ${displayW}), your optimal baseline for the Evening Tonic is ${finalDose} tsp of the natural adaptogen mix (Maca/Ashwagandha).`;
+    return `Based on your profile (Age: ${age}, Weight: ${displayW}), start with ${macaDose} of maca powder a day when a recipe calls for it, and never more than 1/4 tsp of ashwagandha. Skip ashwagandha if you have a thyroid condition or take thyroid, sedative or blood pressure medication, unless your doctor okays it.`;
 };
 
 export const getMotivationalQuote = () => {

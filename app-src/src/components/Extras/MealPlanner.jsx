@@ -138,11 +138,11 @@ const MealPlanner = () => {
                   <Icon size={20} className={slot.color} />
                 </div>
                 <div className="flex-1 text-left ml-3 min-w-0">
-                  <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{slot.label}</p>
+                  <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">{slot.label}</p>
                   <p className="text-sm font-bold text-gray-900 truncate">{meal.name}</p>
                 </div>
                 <div className="flex items-center space-x-2 flex-shrink-0 ml-2">
-                  <span className="text-[10px] text-gray-400 flex items-center"><Clock size={10} className="mr-0.5" />{meal.time}</span>
+                  <span className="text-[11px] text-gray-500 flex items-center"><Clock size={10} className="mr-0.5" />{meal.time}</span>
                   {isExpanded ? <ChevronUp size={16} className="text-gray-400" /> : <ChevronDown size={16} className="text-gray-400" />}
                 </div>
               </button>
@@ -150,7 +150,7 @@ const MealPlanner = () => {
               {isExpanded && (
                 <div className="px-3.5 pb-3.5 animate-fade-in">
                   <div className="bg-white/60 rounded-xl p-3 mb-2">
-                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Ingredients</p>
+                    <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Ingredients</p>
                     <div className="grid grid-cols-2 gap-1">
                       {meal.ingredients.map((ing, idx) => (
                         <p key={idx} className="text-xs text-gray-600">• {ing}</p>
@@ -158,7 +158,7 @@ const MealPlanner = () => {
                     </div>
                   </div>
                   <div className="bg-white/60 rounded-xl p-3 mb-2">
-                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Steps</p>
+                    <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Steps</p>
                     {meal.steps.map((step, idx) => (
                       <p key={idx} className="text-xs text-gray-600 mb-1">
                         <span className="font-bold text-[#6B3FA0]">{idx + 1}.</span> {step}

@@ -125,7 +125,7 @@ const Journal = () => {
           <div className="flex items-center space-x-2 mb-3">
             <span className="text-xl">{todayPrompt.icon}</span>
             <div>
-              <p className="text-[10px] font-bold text-rose-400 uppercase tracking-widest">Today's Prompt</p>
+              <p className="text-[11px] font-bold text-rose-400 uppercase tracking-widest">Today's Prompt</p>
               <p className="text-xs text-gray-500">{todayPrompt.category}</p>
             </div>
           </div>
@@ -147,7 +147,7 @@ const Journal = () => {
             <div className="bg-rose-50 rounded-xl p-3 mb-4 border border-rose-100">
               <div className="flex items-center space-x-1.5 mb-1">
                 <Lightbulb size={14} className="text-rose-400" />
-                <span className="text-[10px] font-bold text-rose-400 uppercase tracking-wider">{todayPrompt.category}</span>
+                <span className="text-[11px] font-bold text-rose-400 uppercase tracking-wider">{todayPrompt.category}</span>
               </div>
               <p className="text-xs text-gray-600 italic leading-relaxed">{todayPrompt.prompt}</p>
             </div>
@@ -165,7 +165,7 @@ const Journal = () => {
                   }`}
                 >
                   <span className="text-xl mb-0.5">{m.emoji}</span>
-                  <span className="text-[9px] font-bold text-gray-500">{m.label}</span>
+                  <span className="text-[11px] font-bold text-gray-500">{m.label}</span>
                 </button>
               ))}
             </div>
@@ -183,7 +183,7 @@ const Journal = () => {
                   }`}
                 >
                   <span className="text-xl mb-0.5">{e.emoji}</span>
-                  <span className="text-[9px] font-bold text-gray-500">{e.label}</span>
+                  <span className="text-[11px] font-bold text-gray-500">{e.label}</span>
                 </button>
               ))}
             </div>
@@ -231,7 +231,7 @@ const Journal = () => {
             </div>
             {entry.prompt && (
               <div className="bg-rose-50/50 rounded-lg px-3 py-2 mb-2 border border-rose-100/50">
-                <p className="text-[10px] text-rose-400 italic">{entry.prompt}</p>
+                <p className="text-[11px] text-rose-400 italic">{entry.prompt}</p>
               </div>
             )}
             {entry.text && (

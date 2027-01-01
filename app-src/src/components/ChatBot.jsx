@@ -250,9 +250,33 @@ const FAQ_TREE = {
     ]
   },
   answer_guarantee: {
-    message: "You're covered by a 60-day money-back guarantee. That means you have a full 60 days (twice the length of the protocol!) to try everything risk-free. If for ANY reason you're not satisfied, you can request a complete refund — no questions asked, no hassle, no hard feelings. We believe in this protocol, and we want you to try it with zero risk.",
+    message: "The AlkaLean app has a 60-day money-back guarantee. Add-ons have their own: 120 days for the 7X Accelerator and the Hormonal Shot, 30 days for the Anti-Sagging Skin Method, and 360 days if you bought the three together as a combo. Inside that period you can ask for a full refund for any reason.",
     options: [
       { label: "How do I request a refund?", next: "answer_refund" },
+      { label: "← Main menu", next: "root" },
+    ]
+  },
+  answer_accelerator: {
+    message: "The 7X Accelerator is a 60-day gut plan with seven small actions a day: a shot, a protein meal, a gut food, water, easy movement, an overnight kitchen break and a wind-down. Tap Accelerator in the bottom menu, answer four questions and follow the Today tab. Your Goodbye Cellulite bonus is at the bottom of that tab.",
+    options: [
+      { label: "← Main menu", next: "root" },
+    ]
+  },
+  answer_hormones: {
+    message: "Tap Hormones in the bottom menu for the 45-day plan, the daily shot and the symptom tracker. Your Desire Tonic, Bariatric Coffee and Forbidden Youth Cream are on that same screen. For strong hot flashes, poor sleep or bleeding after menopause, please see your doctor. There are effective treatments.",
+    options: [
+      { label: "← Main menu", next: "root" },
+    ]
+  },
+  answer_skin: {
+    message: "Tap Skin in the bottom menu. Each day has a skin routine and a short Body Firming workout that rotates between arms, belly, legs and neck. The Youth Glow Masterclass is under Your gifts on the Home screen.",
+    options: [
+      { label: "← Main menu", next: "root" },
+    ]
+  },
+  answer_bonus: {
+    message: "Your Runway Waist Formula and Youth Glow Masterclass are under Your gifts on the Home screen. Goodbye Cellulite is in the Accelerator. Desire Tonic, Bariatric Coffee and Forbidden Youth Cream are in Hormones.",
+    options: [
       { label: "← Main menu", next: "root" },
     ]
   },
@@ -310,7 +334,11 @@ const ChatBot = () => {
       { keywords: ['thyroid'], node: 'answer_thyroid' },
       { keywords: ['pregnant', 'breastfeed', 'nursing', 'baby'], node: 'answer_pregnant' },
       { keywords: ['medication', 'medicine', 'drug', 'pill'], node: 'answer_meds' },
-      { keywords: ['result', 'how long', 'how fast', 'when'], node: 'answer_speed' },
+      { keywords: ['accelerator', '7x', 'cellulite'], node: 'answer_accelerator' },
+      { keywords: ['menopause', 'menopausal', 'hormone', 'hormonal', 'hot flash', 'estrogen', 'libido'], node: 'answer_hormones' },
+      { keywords: ['bonus', 'bonuses', 'gift', 'masterclass', 'runway', 'tonic', 'bariatric', 'cream'], node: 'answer_bonus' },
+      { keywords: ['skin', 'sagging', 'saggy', 'wrinkle'], node: 'answer_skin' },
+      { keywords: ['result', 'how long', 'how fast', 'work'], node: 'answer_speed' },
       { keywords: ['buy', 'where', 'store', 'shop', 'purchase', 'ingredient'], node: 'answer_where_buy' },
       { keywords: ['cost', 'expensive', 'price', 'cheap'], node: 'answer_cost' },
       { keywords: ['baking soda', 'sodium bicarbonate'], node: 'answer_baking_soda' },
@@ -331,7 +359,7 @@ const ChatBot = () => {
 
     let matched = null;
     for (const entry of keywordMap) {
-      if (entry.keywords.some(kw => query.includes(kw))) {
+      if (entry.keywords.some(kw => new RegExp(`\\b${kw}(s|es|ed|ing)?\\b`).test(query))) {
         matched = entry.node;
         break;
       }
@@ -358,10 +386,10 @@ const ChatBot = () => {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-24 right-4 z-50 bg-[#6B3FA0] text-white p-4 rounded-full shadow-lg shadow-[#6B3FA0]/30 hover:bg-[#5A2E8E] transition-all animate-scale-in"
+          className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-3 z-40 bg-[#6B3FA0] text-white p-3 rounded-full shadow-lg shadow-[#6B3FA0]/30 hover:bg-[#5A2E8E] transition-all animate-scale-in"
           aria-label="Open Help Chat"
         >
-          <MessageCircle size={24} />
+          <MessageCircle size={20} />
         </button>
       )}
 
@@ -374,7 +402,7 @@ const ChatBot = () => {
               </div>
               <div>
                 <h3 className="font-bold text-sm">AlkaLean Help</h3>
-                <p className="text-[11px] text-green-100">Always here for you</p>
+                <p className="text-[11px] text-white/70">Always here for you</p>
               </div>
             </div>
             <button onClick={() => setIsOpen(false)} className="p-2 hover:bg-white/10 rounded-full transition-colors">

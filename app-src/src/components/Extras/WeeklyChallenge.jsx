@@ -199,7 +199,7 @@ const WeeklyChallenge = () => {
           const isToday = i === today;
           return (
             <div key={i} className="text-center">
-              <p className={`text-[9px] font-bold mb-1.5 ${isToday ? 'text-[#6B3FA0]' : 'text-gray-400'}`}>{day}</p>
+              <p className={`text-[11px] font-bold mb-1.5 ${isToday ? 'text-[#6B3FA0]' : 'text-gray-400'}`}>{day}</p>
               <button
                 onClick={() => handleToggleDay(i)}
                 className={`w-full aspect-square rounded-xl flex items-center justify-center transition-all ${
@@ -257,7 +257,7 @@ const WeeklyChallenge = () => {
 
       {/* Next Challenge Preview */}
       <div className="mt-5 bg-gray-50 rounded-2xl p-4 border border-gray-100">
-        <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Next Week</p>
+        <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-1">Next Week</p>
         <div className="flex items-center space-x-2">
           <span className="text-xl">{CHALLENGES[(getWeekNumber() + 1) % CHALLENGES.length].icon}</span>
           <p className="text-sm font-bold text-gray-700">{CHALLENGES[(getWeekNumber() + 1) % CHALLENGES.length].title}</p>

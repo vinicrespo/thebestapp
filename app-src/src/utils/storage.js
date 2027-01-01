@@ -7,6 +7,10 @@ const getCurrentEmail = () => {
     return localStorage.getItem('alkalean_email') || 'default';
 };
 
+// Local calendar day: toISOString() rolls over at 7-8pm in US time zones.
+export const localDate = (d = new Date()) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
 export const saveProfile = (data) => {
   localStorage.setItem(PROFILE_KEY + getCurrentEmail(), JSON.stringify(data));
 };
@@ -20,6 +24,11 @@ export const saveProgress = (data) => {
   localStorage.setItem(PROGRESS_KEY + getCurrentEmail(), JSON.stringify(data));
 };
 
+const nextProtocolDay = (completedDays) => {
+  for (let d = 1; d <= 30; d++) if (!completedDays.includes(d)) return d;
+  return 30;
+};
+
 export const getProgress = () => {
   const data = localStorage.getItem(PROGRESS_KEY + getCurrentEmail());
   if (data) {
@@ -28,6 +37,8 @@ export const getProgress = () => {
       if (!parsed.dailyHabits) parsed.dailyHabits = { water: false, steps: false, supplements: false };
       if (!parsed.badges) parsed.badges = [];
       if (!parsed.phase) parsed.phase = 1;
+      if (parsed.habitsDate !== localDate()) parsed.dailyHabits = { water: false, steps: false, supplements: false };
+      parsed.currentDay = nextProtocolDay(parsed.completedDays);
       return parsed;
   }
   return {
@@ -50,16 +61,16 @@ export const toggleDayCompletion = (day) => {
         progress.completedDays.push(day);
         progress.lastLoginDate = new Date().toISOString();
 
-        const sorted = [...progress.completedDays].sort((a, b) => a - b);
-        let streak = 1;
-        for (let i = sorted.length - 1; i > 0; i--) {
-            if (sorted[i] - sorted[i-1] === 1) streak++;
-            else break;
-        }
-        progress.streak = streak;
-
-        checkBadges(progress);
     }
+
+    const sorted = [...progress.completedDays].sort((a, b) => a - b);
+    let streak = sorted.length > 0 ? 1 : 0;
+    for (let i = sorted.length - 1; i > 0; i--) {
+        if (sorted[i] - sorted[i-1] === 1) streak++;
+        else break;
+    }
+    progress.streak = streak;
+    checkBadges(progress);
 
     updatePhase(progress);
     saveProgress(progress);
@@ -101,6 +112,7 @@ const updatePhase = (progress) => {
 export const saveDailyHabits = (habits) => {
     const progress = getProgress();
     progress.dailyHabits = habits;
+    progress.habitsDate = localDate();
     saveProgress(progress);
 };
 
@@ -116,7 +128,7 @@ export const saveJournalEntry = (entry) => {
 };
 
 export const getHydration = () => {
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDate();
     const data = localStorage.getItem(HYDRATION_KEY + getCurrentEmail());
     if (data) {
         const parsed = JSON.parse(data);
@@ -126,7 +138,7 @@ export const getHydration = () => {
 };
 
 export const saveHydration = (glasses) => {
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDate();
     localStorage.setItem(HYDRATION_KEY + getCurrentEmail(), JSON.stringify({ date: today, glasses }));
 };
 
@@ -146,6 +158,21 @@ export const getUnits = () => {
 
 export const setUnits = (system) => {
     localStorage.setItem(UNITS_KEY, system);
+};
+
+export const switchUnits = (system) => {
+    if (system === getUnits()) return;
+    const convert = (v) => {
+        if (v === '' || v == null || isNaN(v)) return v;
+        const n = Number(system === 'metric' ? lbsToKg(Number(v)) : kgToLbs(Number(v)));
+        // One decimal of rounding would turn 150 lbs into 149.9 after a round trip
+        return system === 'imperial' && Math.abs(n - Math.round(n)) <= 0.11 ? Math.round(n) : n;
+    };
+    const profile = getProfile();
+    if (profile) saveProfile({ ...profile, unitSystem: system, weight: convert(profile.weight), goalWeight: convert(profile.goalWeight) });
+    const history = JSON.parse(localStorage.getItem('alkalean_weight_history') || '[]');
+    localStorage.setItem('alkalean_weight_history', JSON.stringify(history.map(e => ({ ...e, weight: convert(e.weight) }))));
+    setUnits(system);
 };
 
 export const lbsToKg = (lbs) => (lbs * 0.453592).toFixed(1);

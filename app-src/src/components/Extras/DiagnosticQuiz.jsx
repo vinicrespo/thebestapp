@@ -255,9 +255,9 @@ const DiagnosticQuiz = () => {
                 style={{ width: `${(progress.completedDays.length / 30) * 100}%` }}
               />
             </div>
-            <p className="text-[10px] text-gray-500 mt-2">{progress.completedDays.length}/30 days completed</p>
+            <p className="text-[11px] text-gray-500 mt-2">{progress.completedDays.length}/30 days completed</p>
           </div>
-          <p className="text-xs text-gray-400 mt-6 max-w-xs leading-relaxed">
+          <p className="text-xs text-gray-500 mt-6 max-w-xs leading-relaxed">
             Complete your 30-day protocol first. If you haven't seen the results you expected, come back here and we'll help you figure out why.
           </p>
         </div>
@@ -443,7 +443,7 @@ const DiagnosticQuiz = () => {
 
       <div className="mb-5">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-[10px] font-bold text-[#6B3FA0] uppercase tracking-widest">{q.category}</span>
+          <span className="text-[11px] font-bold text-[#6B3FA0] uppercase tracking-widest">{q.category}</span>
           <span className="text-xs font-bold text-gray-400">{currentQ + 1}/{QUESTIONS.length}</span>
         </div>
         <div className="w-full bg-gray-100 rounded-full h-1.5">

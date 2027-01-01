@@ -176,7 +176,7 @@ const SleepGuide = () => {
       <div className="bg-gradient-to-br from-indigo-900 to-purple-900 rounded-2xl p-5 mb-5 text-white relative overflow-hidden">
         <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-400 rounded-full blur-3xl opacity-10 -mr-8 -mt-8" />
         <div className="relative z-10">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-indigo-300 mb-1">Night {selectedNight + 1} of 7</p>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-indigo-300 mb-1">Night {selectedNight + 1} of 7</p>
           <h2 className="font-bold text-lg mb-1">{program.title}</h2>
           <p className="text-indigo-300 text-xs">Focus: {program.focus}</p>
         </div>

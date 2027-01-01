@@ -17,7 +17,7 @@ const WEEKLY_THEMES = [
   "Detox & Declutter — Clean your body, pantry, and mind before the new year",
   "Final Push — 21 days of focused effort to finish strong",
   "Celebration Week — Reflect, celebrate, and set your vision for the new year",
-  "Bonus: New Year Prep — Set up your 2027 health foundation",
+  "Bonus: New Year Prep — Set up your health foundation for next year",
 ];
 
 const DAILY_MISSIONS = [
@@ -73,7 +73,7 @@ const DAILY_MISSIONS = [
   { title: "Reflection & Reset", desc: "Journal for 15 minutes: What worked this week? What didn't? What will you adjust? This weekly review is the #1 habit of people who maintain their results long-term.", icon: "📓" },
   { title: "Year-End Letter", desc: "Write a letter to your January 1st self. Describe who you've become, what you've achieved, how you feel. Seal it. Read it on New Year's Day.", icon: "✉️" },
   { title: "Legacy Day", desc: "Share one thing you've learned on this journey with someone who needs to hear it. Teaching others reinforces your own commitment and creates ripple effects.", icon: "🌊" },
-  { title: "New Year's Vision Board", desc: "Create a simple vision board for 2027: goals, feelings, images that represent your healthiest self. Put it where you'll see it every morning.", icon: "🎯" },
+  { title: "New Year's Vision Board", desc: "Create a simple vision board for next year: goals, feelings, images that represent your healthiest self. Put it where you'll see it every morning.", icon: "🎯" },
   { title: "Gratitude Feast", desc: "Cook a meal using your favorite protocol recipes. Sit down and eat it slowly, appreciating every bite. You've earned this. You've transformed.", icon: "🙏" },
 ];
 
@@ -94,29 +94,55 @@ const MOTIVATIONAL_QUOTES = [
   "Your future self is watching you right now. Make her proud.",
 ];
 
+export const isYearEndSeason = () => new Date().getMonth() >= 9;
+
+const OFF_SEASON_MONTHS = [
+  { ...YEAR_END_MONTHS[0], name: "Month 1: Metabolism", icon: "🔥", desc: "Build the daily habits that keep your energy and metabolism steady." },
+  { ...YEAR_END_MONTHS[1], name: "Month 2: Resilience", icon: "💪", desc: "Handle weekends, social events and busy days without guilt or setbacks." },
+  { ...YEAR_END_MONTHS[2], name: "Month 3: The Glow-Up", icon: "✨", desc: "Bring it all together and finish as the strongest version of yourself." },
+];
+
+const OFF_SEASON_THEMES = {
+  7: "Social Survival Toolkit — Navigate eating out, alcohol, and stress like a pro",
+  9: "Refresh & Declutter — Reset your body, pantry, and mind",
+  11: "Celebration Week — Reflect, celebrate, and set your next goal",
+  12: "Bonus: What's Next — Set up your next 90 days",
+};
+
+const OFF_SEASON_MISSIONS = {
+  "Year-End Letter": { title: "Letter to Your Future Self", desc: "Write a letter to yourself 90 days from now. Describe who you've become, what you've achieved, how you feel. Seal it and set a reminder to open it.", icon: "✉️" },
+  "New Year's Vision Board": { title: "Vision Board", desc: "Create a simple vision board: goals, feelings, images that represent your healthiest self. Put it where you'll see it every morning.", icon: "🎯" },
+};
+
+const SEASONAL_QUOTE = /holiday|new year|december|months of the year/i;
+
+export const getYearEndMonths = () => (isYearEndSeason() ? YEAR_END_MONTHS : OFF_SEASON_MONTHS);
+
 export const getYearEndMonth = (day) => {
-  if (day <= 31) return YEAR_END_MONTHS[0];
-  if (day <= 61) return YEAR_END_MONTHS[1];
-  return YEAR_END_MONTHS[2];
+  const months = getYearEndMonths();
+  if (day <= 31) return months[0];
+  if (day <= 61) return months[1];
+  return months[2];
 };
 
 export const getYearEndWeek = (day) => {
   const weekIdx = Math.floor((day - 1) / 7) % WEEKLY_THEMES.length;
-  return WEEKLY_THEMES[weekIdx];
+  return (!isYearEndSeason() && OFF_SEASON_THEMES[weekIdx]) || WEEKLY_THEMES[weekIdx];
 };
 
 export const getYearEndDayContent = (day) => {
   const idx = day - 1;
   const missionIdx = idx % DAILY_MISSIONS.length;
-  const quoteIdx = idx % MOTIVATIONAL_QUOTES.length;
+  const quotes = isYearEndSeason() ? MOTIVATIONAL_QUOTES : MOTIVATIONAL_QUOTES.filter(q => !SEASONAL_QUOTE.test(q));
+  const mission = DAILY_MISSIONS[missionIdx];
 
   return {
     month: getYearEndMonth(day),
     weekTheme: getYearEndWeek(day),
-    mission: DAILY_MISSIONS[missionIdx],
-    quote: MOTIVATIONAL_QUOTES[quoteIdx],
+    mission: (!isYearEndSeason() && OFF_SEASON_MISSIONS[mission.title]) || mission,
+    quote: quotes[idx % quotes.length],
     dayNumber: day,
   };
 };
 
-export { YEAR_END_MONTHS, DAILY_MISSIONS, MOTIVATIONAL_QUOTES };
+export { DAILY_MISSIONS, MOTIVATIONAL_QUOTES };

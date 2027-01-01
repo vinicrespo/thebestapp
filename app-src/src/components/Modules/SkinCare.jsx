@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { getSkinDayContent, SKIN_PHASE_LIST, BODY_AREAS } from '../../utils/skinProtocol';
-import { Sparkles, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Check, Lightbulb, UtensilsCrossed, Smile, Droplets } from 'lucide-react';
+import { Sparkles, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Check, Lightbulb, UtensilsCrossed, Smile, Droplets, Play } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { localDate } from '../../utils/storage';
+import { getBodySession } from '../../data/programs';
+import WorkoutPlayer from './accelerator/WorkoutPlayer';
 
 const STORAGE_KEY = 'alkalean_skin_progress';
 
@@ -17,30 +20,35 @@ const SkinCare = () => {
   const navigate = useNavigate();
   const [selectedDay, setSelectedDay] = useState(1);
   const [activeSection, setActiveSection] = useState(null);
-  const [completedSteps, setCompletedSteps] = useState({});
+  const [ticks, setTicks] = useState({});
+  const [playing, setPlaying] = useState(false);
   const [bodyRatings, setBodyRatings] = useState({});
   const [showPhases, setShowPhases] = useState(false);
   const [showBodyTracker, setShowBodyTracker] = useState(false);
 
   useEffect(() => {
     const progress = getSkinProgress();
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDate();
     if (progress.lastDate === today) {
-      setCompletedSteps(progress.steps || {});
-      setBodyRatings(progress.body || {});
+      setTicks(progress.ticks || (progress.steps ? { [progress.day || 1]: progress.steps } : {}));
       setSelectedDay(progress.day || 1);
     } else {
-      setCompletedSteps({});
+      setTicks(progress.ticks || {});
       const newDay = Math.min((progress.day || 0) + 1, 60);
       setSelectedDay(newDay);
-      saveSkinProgress({ ...progress, day: newDay, lastDate: today, steps: {} });
+      saveSkinProgress({ ...progress, day: newDay, lastDate: today });
     }
+    setBodyRatings(progress.body || {});
   }, []);
+
+  const completedSteps = ticks[selectedDay] || {};
+  const bodySession = getBodySession(selectedDay);
 
   const toggleStep = (idx) => {
     const next = { ...completedSteps, [idx]: !completedSteps[idx] };
-    setCompletedSteps(next);
-    saveSkinProgress({ ...getSkinProgress(), steps: next });
+    const nextTicks = { ...ticks, [selectedDay]: next };
+    setTicks(nextTicks);
+    saveSkinProgress({ ...getSkinProgress(), ticks: nextTicks });
   };
 
   const rateBody = (id) => {
@@ -73,15 +81,15 @@ const SkinCare = () => {
               <span className="text-2xl">{content.phase.icon}</span>
               <div>
                 <h2 className="font-bold text-[#D4874D] text-sm">{content.phase.name}</h2>
-                <p className="text-[10px] text-gray-400">{content.phase.range}</p>
+                <p className="text-[11px] text-gray-300">{content.phase.range}</p>
               </div>
             </div>
-            <span className="text-xs font-bold text-gray-500">{selectedDay}/60</span>
+            <span className="text-xs font-bold text-gray-300">{selectedDay}/60</span>
           </div>
           <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden">
             <div className="bg-gradient-to-r from-[#D4874D] to-[#E8A035] h-full rounded-full transition-all duration-700" style={{ width: `${(selectedDay / 60) * 100}%` }} />
           </div>
-          <p className="text-xs text-gray-400 mt-3 leading-relaxed">{content.phase.desc}</p>
+          <p className="text-xs text-gray-300 mt-3 leading-relaxed">{content.phase.desc}</p>
         </div>
       </div>
 
@@ -102,7 +110,7 @@ const SkinCare = () => {
                   <span className="text-lg">{phase.icon}</span>
                   <div className="flex-1">
                     <p className={`text-xs font-bold ${isActive ? 'text-[#D4874D]' : isDone ? 'text-[#6B3FA0]' : 'text-gray-500'}`}>{phase.name}</p>
-                    <p className="text-[10px] text-gray-400">{phase.range}</p>
+                    <p className="text-[11px] text-gray-500">{phase.range}</p>
                   </div>
                   {isDone && <Check size={14} className="text-[#6B3FA0]" />}
                   {isActive && <div className="w-2 h-2 rounded-full bg-[#D4874D] animate-pulse" />}
@@ -120,7 +128,7 @@ const SkinCare = () => {
         </button>
         <div className="text-center">
           <span className="text-2xl font-black text-gray-900">Day {selectedDay}</span>
-          <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">{content.phase.name}</p>
+          <p className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">{content.phase.name}</p>
         </div>
         <button onClick={() => setSelectedDay(d => Math.min(60, d + 1))} disabled={selectedDay >= 60} className="p-2 rounded-full hover:bg-gray-100 disabled:opacity-30">
           <ChevronRight size={20} className="text-gray-600" />
@@ -145,7 +153,7 @@ const SkinCare = () => {
               <span className="text-lg">{item.icon}</span>
               <div className="flex-1">
                 <span className={`text-sm ${completedSteps[i] ? 'text-[#4A2580] line-through' : 'text-gray-700'}`}>{item.step}</span>
-                <span className="text-[10px] text-gray-400 block">{item.time}</span>
+                <span className="text-[11px] text-gray-500 block">{item.time}</span>
               </div>
               <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${completedSteps[i] ? 'bg-[#6B3FA0] border-[#6B3FA0]' : 'border-gray-300'}`}>
                 {completedSteps[i] && <Check size={12} className="text-white" />}
@@ -155,6 +163,17 @@ const SkinCare = () => {
         </div>
       </div>
 
+      {/* Body Firming Session */}
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 mb-4">
+        <div className="flex items-center justify-between">
+          <h3 className="font-bold text-gray-900 text-base">Body Firming: {bodySession.title}</h3>
+          {completedSteps.body && <span className="text-[13px] font-semibold text-[#6B3FA0] flex items-center"><Check size={16} className="mr-1" />Done</span>}
+        </div>
+        <p className="text-sm text-gray-600 mt-1">{bodySession.moves.join(', ')}</p>
+        <button onClick={() => setPlaying(true)} className="w-full min-h-[52px] mt-4 rounded-2xl bg-[#6B3FA0] text-white font-bold flex items-center justify-center space-x-2"><Play size={18} /><span>Start, {bodySession.mins} min</span></button>
+        <p className="text-[13px] text-gray-500 mt-3 leading-relaxed">Arms, belly, legs and neck take turns. Building muscle fills out loose skin from underneath.</p>
+      </div>
+
       {/* Collagen Recipe */}
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-4">
         <button onClick={() => setActiveSection(activeSection === 'recipe' ? null : 'recipe')} className="w-full p-5 flex items-center justify-between">
@@ -162,7 +181,7 @@ const SkinCare = () => {
             <UtensilsCrossed size={18} className="text-[#D4874D]" />
             <div className="text-left">
               <h3 className="font-bold text-gray-900 text-sm">{content.recipe.title}</h3>
-              <p className="text-[10px] text-gray-400 font-bold uppercase">Collagen Recipe · {content.recipe.time}</p>
+              <p className="text-[11px] text-gray-500 font-bold uppercase">Collagen Recipe · {content.recipe.time}</p>
             </div>
           </div>
           {activeSection === 'recipe' ? <ChevronUp size={16} className="text-gray-400" /> : <ChevronDown size={16} className="text-gray-400" />}
@@ -181,7 +200,7 @@ const SkinCare = () => {
             <Smile size={18} className="text-rose-500" />
             <div className="text-left">
               <h3 className="font-bold text-gray-900 text-sm">{content.exercise.title}</h3>
-              <p className="text-[10px] text-gray-400 font-bold uppercase">{content.exercise.target} · {content.exercise.time}</p>
+              <p className="text-[11px] text-gray-500 font-bold uppercase">{content.exercise.target} · {content.exercise.time}</p>
             </div>
           </div>
           {activeSection === 'yoga' ? <ChevronUp size={16} className="text-gray-400" /> : <ChevronDown size={16} className="text-gray-400" />}
@@ -248,7 +267,7 @@ const SkinCare = () => {
                       </div>
                     </div>
                     <p className="text-xs font-bold text-gray-700">{area.label}</p>
-                    <p className="text-[10px] text-gray-400">{level}/5 improvement</p>
+                    <p className="text-[11px] text-gray-500">{level}/5 improvement</p>
                   </button>
                 );
               })}
@@ -256,6 +275,7 @@ const SkinCare = () => {
           </div>
         )}
       </div>
+      {playing && <WorkoutPlayer workout={bodySession} onClose={() => setPlaying(false)} onFinish={() => { if (!completedSteps.body) toggleStep('body'); setPlaying(false); }} />}
     </div>
   );
 };

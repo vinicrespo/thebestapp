@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { UPDATES } from '../../data/updateSchedule';
+import { UPDATES, releaseDate } from '../../data/updateSchedule';
 import GuideTemplate from './templates/GuideTemplate';
 import QuizTemplate from './templates/QuizTemplate';
 import ChallengeTemplate from './templates/ChallengeTemplate';
@@ -39,11 +39,11 @@ const UpdatePage = () => {
 
   const now = new Date();
   now.setHours(23, 59, 59);
-  if (new Date(update.release) > now) {
+  if (releaseDate(update) > now) {
     return (
       <div className="p-5 text-center pt-20">
         <p className="text-gray-500 text-sm">Coming soon!</p>
-        <p className="text-xs text-gray-400 mt-1">Available {new Date(update.release).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+        <p className="text-xs text-gray-500 mt-1">Available {releaseDate(update).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
         <button onClick={() => navigate('/features')} className="mt-3 text-sm font-medium text-[#6B3FA0]">Back to Tools</button>
       </div>
     );

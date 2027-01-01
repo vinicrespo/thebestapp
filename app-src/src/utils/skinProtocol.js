@@ -8,7 +8,7 @@ export const SKIN_PHASES = [
 const DAILY_ROUTINES = [
   [
     { step: "Splash face with cold water 10x", icon: "💧", time: "1 min" },
-    { step: "Apply vitamin C serum (or lemon juice)", icon: "🍋", time: "1 min" },
+    { step: "Apply vitamin C serum", icon: "🍋", time: "1 min" },
     { step: "Dry brush body (upward strokes)", icon: "✨", time: "5 min" },
     { step: "Cold shower finish (30 sec)", icon: "🚿", time: "1 min" },
     { step: "Collagen-rich breakfast", icon: "🍳", time: "15 min" },
@@ -91,11 +91,11 @@ const DIY_MASKS = [
   { title: "Honey & Turmeric Glow Mask", ingredients: ["2 tbsp raw honey", "1/2 tsp turmeric", "1 tsp yogurt"], instructions: "Mix into paste. Apply to face avoiding eyes. Leave 15-20 min. Rinse with warm water. Anti-inflammatory + antibacterial.", time: "20 min", benefit: "Brightening & anti-inflammatory" },
   { title: "Avocado Hydration Mask", ingredients: ["1/2 ripe avocado", "1 tbsp honey", "1 tsp olive oil"], instructions: "Mash avocado, mix in honey and oil. Apply thick layer. Leave 15 min. Rinse gently. Deep hydration for dry skin.", time: "15 min", benefit: "Deep hydration" },
   { title: "Coffee Cellulite Scrub", ingredients: ["1/2 cup used coffee grounds", "2 tbsp coconut oil", "1 tbsp brown sugar"], instructions: "Mix all ingredients. Massage into thighs, arms, belly in circular motions for 5 min. Rinse. Caffeine tightens skin temporarily.", time: "10 min", benefit: "Cellulite reduction" },
-  { title: "Egg White Tightening Mask", ingredients: ["1 egg white", "1 tsp lemon juice", "1/2 tsp honey"], instructions: "Whisk egg white until frothy. Add lemon and honey. Apply to face. Let dry 15-20 min. Rinse with cool water. Instant tightening.", time: "20 min", benefit: "Pore tightening" },
+  { title: "Egg White Tightening Mask", ingredients: ["1 egg white", "1 tsp aloe vera gel", "1/2 tsp honey"], instructions: "Whisk egg white until frothy. Add aloe and honey. Apply to face. Let dry 15-20 min. Rinse with cool water. Instant tightening.", time: "20 min", benefit: "Pore tightening" },
   { title: "Oatmeal Soothing Mask", ingredients: ["2 tbsp ground oats", "1 tbsp honey", "1 tbsp yogurt"], instructions: "Combine into paste. Apply to face. Leave 15 min. Gently massage while rinsing for gentle exfoliation.", time: "15 min", benefit: "Soothing & calming" },
   { title: "Banana Anti-Aging Mask", ingredients: ["1 ripe banana", "1 tbsp coconut oil", "1/4 tsp vitamin E oil"], instructions: "Mash banana, mix in oils. Apply to face and neck. Leave 20 min. Rinse. Potassium + fats plump fine lines.", time: "20 min", benefit: "Anti-wrinkle" },
   { title: "Green Tea Antioxidant Mask", ingredients: ["1 tbsp matcha powder", "1 tbsp honey", "1 tsp aloe vera gel"], instructions: "Mix into smooth paste. Apply evenly. Leave 10-15 min. Rinse. EGCG protects against UV damage and aging.", time: "15 min", benefit: "Antioxidant protection" },
-  { title: "Papaya Enzyme Peel", ingredients: ["2 tbsp ripe papaya (mashed)", "1 tsp honey", "1/2 tsp lemon juice"], instructions: "Blend papaya, add honey and lemon. Apply to face. Leave 10 min MAX (papain enzyme is strong). Rinse. Brightens and smooths.", time: "10 min", benefit: "Natural enzyme exfoliation" },
+  { title: "Papaya Enzyme Peel", ingredients: ["2 tbsp ripe papaya (mashed)", "1 tsp honey", "1 tsp plain yogurt"], instructions: "Blend papaya, add honey and yogurt. Apply to face. Leave 10 min MAX (papain enzyme is strong). Rinse. Brightens and smooths.", time: "10 min", benefit: "Natural enzyme exfoliation" },
 ];
 
 const BODY_AREAS = [

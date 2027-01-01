@@ -4,6 +4,8 @@ import { getExtendedDayContent, EXTENDED_PHASES } from '../../utils/extendedProt
 import { ChevronLeft, ChevronRight, Flame, Droplets, Lightbulb, UtensilsCrossed, Target, Lock, Check, ChevronDown, ChevronUp, CheckCircle2, Circle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
+import Cautions from './programs/Cautions';
+
 const EXT_PROGRESS_KEY = 'alkalean_extended_progress';
 
 const getExtProgress = () => {
@@ -108,15 +110,15 @@ const ExtendedProtocol = () => {
               <span className="text-2xl">{content.phase.icon}</span>
               <div>
                 <h2 className="font-bold text-[#D4874D] text-sm">{content.phase.name}</h2>
-                <p className="text-[10px] text-gray-400">{content.phase.months}</p>
+                <p className="text-[11px] text-gray-300">{content.phase.months}</p>
               </div>
             </div>
-            <span className="text-xs font-bold text-gray-500">{extCompletedCount}/180</span>
+            <span className="text-xs font-bold text-gray-300">{extCompletedCount}/180</span>
           </div>
           <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden">
             <div className="bg-gradient-to-r from-[#D4874D] to-[#E8A035] h-full rounded-full transition-all duration-700" style={{ width: `${(extCompletedCount / 180) * 100}%` }} />
           </div>
-          <p className="text-xs text-gray-400 mt-3 leading-relaxed">{content.phase.desc}</p>
+          <p className="text-xs text-gray-300 mt-3 leading-relaxed">{content.phase.desc}</p>
         </div>
       </div>
 
@@ -138,7 +140,7 @@ const ExtendedProtocol = () => {
                   <span className="text-lg">{phase.icon}</span>
                   <div className="flex-1">
                     <p className={`text-xs font-bold ${isActive ? 'text-[#D4874D]' : isDone ? 'text-[#6B3FA0]' : 'text-gray-500'}`}>{phase.name}</p>
-                    <p className="text-[10px] text-gray-400">{phase.months}</p>
+                    <p className="text-[11px] text-gray-500">{phase.months}</p>
                   </div>
                   {isDone && <Check size={14} className="text-[#6B3FA0]" />}
                   {isActive && <div className="w-2 h-2 rounded-full bg-[#D4874D] animate-pulse" />}
@@ -159,7 +161,7 @@ const ExtendedProtocol = () => {
             <span className="text-2xl font-black text-gray-900">Day {selectedDay}</span>
             {isExtDayCompleted && <Check size={18} className="text-[#D4874D]" strokeWidth={3} />}
           </div>
-          <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">{content.phase.name}</p>
+          <p className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">{content.phase.name}</p>
         </div>
         <button onClick={handleNextDay} disabled={selectedDay >= 210} className="p-2 rounded-full hover:bg-gray-100 disabled:opacity-30 transition-colors">
           <ChevronRight size={20} className="text-gray-600" />
@@ -175,6 +177,7 @@ const ExtendedProtocol = () => {
         <p className="text-sm text-gray-700 leading-relaxed bg-white/60 p-4 rounded-xl border border-[#D4874D]/10">
           {convertRecipeUnits(content.shot, getUnits())}
         </p>
+        <Cautions text={content.shot} />
       </div>
 
       {/* Daily Tip */}
@@ -198,7 +201,7 @@ const ExtendedProtocol = () => {
             <UtensilsCrossed size={18} className="text-[#6B3FA0]" />
             <div className="text-left">
               <h3 className="font-bold text-gray-900 text-sm">{content.meal.title}</h3>
-              <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">{content.meal.category}</p>
+              <p className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">{content.meal.category}</p>
             </div>
           </div>
           {activeSection === 'meal' ? <ChevronUp size={16} className="text-gray-400" /> : <ChevronDown size={16} className="text-gray-400" />}

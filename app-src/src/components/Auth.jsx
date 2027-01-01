@@ -1,6 +1,14 @@
 import React, { useState } from 'react';
 import { CheckCircle, ShieldCheck, Leaf } from 'lucide-react';
 
+// Same person, different capitals or a stray space: keep the progress already saved on this device.
+const resolveEmail = (typed) => {
+  const email = typed.trim().toLowerCase();
+  const prefix = 'alkalean_profile_';
+  const saved = Object.keys(localStorage).find(k => k.startsWith(prefix) && k.slice(prefix.length).trim().toLowerCase() === email);
+  return saved ? saved.slice(prefix.length) : email;
+};
+
 const Auth = ({ onLogin }) => {
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
@@ -27,7 +35,7 @@ const Auth = ({ onLogin }) => {
       } else {
         clearInterval(interval);
         setTimeout(() => {
-          localStorage.setItem('alkalean_email', email);
+          localStorage.setItem('alkalean_email', resolveEmail(email));
           onLogin();
         }, 800);
       }
@@ -95,7 +103,7 @@ const Auth = ({ onLogin }) => {
           </button>
         </form>
 
-        <p className="text-xs text-gray-400 mt-6">
+        <p className="text-xs text-gray-500 mt-6">
           Your data stays private on your device
         </p>
       </div>

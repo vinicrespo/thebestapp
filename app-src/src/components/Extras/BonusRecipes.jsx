@@ -42,14 +42,14 @@ const BonusRecipes = () => {
               className="w-full p-4 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
             >
               <div className="flex items-center space-x-3 flex-1 min-w-0">
-                <div className={`px-2.5 py-1 rounded-lg text-[10px] font-bold border ${categoryColors[recipe.category]}`}>
+                <div className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border ${categoryColors[recipe.category]}`}>
                   {recipe.category}
                 </div>
                 <div className="flex-1 min-w-0">
                   <h4 className="font-bold text-gray-900 text-sm">{recipe.title}</h4>
                   <div className="flex items-center space-x-1 mt-0.5">
                     <Clock size={11} className="text-gray-400" />
-                    <span className="text-[11px] text-gray-400">{recipe.time}</span>
+                    <span className="text-[11px] text-gray-500">{recipe.time}</span>
                   </div>
                 </div>
               </div>

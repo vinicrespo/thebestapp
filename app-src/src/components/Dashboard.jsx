@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { getProfile, getProgress, toggleDayCompletion, saveDailyHabits, getHydration, saveHydration, getUnits, setUnits, convertRecipeUnits } from '../utils/storage';
+import { getProfile, getProgress, toggleDayCompletion, saveDailyHabits, getHydration, saveHydration, getUnits, switchUnits, convertRecipeUnits } from '../utils/storage';
 import { getDailyProtocol, getMotivationalQuote, PHASES, BADGES, DID_YOU_KNOW } from '../utils/protocol';
 import { CheckCircle2, Circle, Flame, Calendar as CalendarIcon, Check, Droplets, Activity, Heart, ArrowRight, Award, Sparkles, BookOpen, ShoppingCart, Moon, UtensilsCrossed, ChevronDown, ChevronUp, HelpCircle, X, Zap, RefreshCw, Megaphone, ClipboardCheck, LayoutGrid, Trophy, Camera } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Confetti from './Confetti';
-import { getLatestUpdate as getLatestScheduledUpdate, getNextUpdate } from '../data/updateSchedule';
+import BonusLinks from './Modules/programs/BonusLinks';
+import Cautions from './Modules/programs/Cautions';
+import { isYearEndSeason } from '../utils/yearEndBonus';
+import { getLatestUpdate as getLatestScheduledUpdate, getNextUpdate, releaseDate } from '../data/updateSchedule';
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -81,7 +84,7 @@ const Dashboard = () => {
   const scheduledLatest = getLatestScheduledUpdate();
   const APP_UPDATES = scheduledLatest ? [{
     id: scheduledLatest.id,
-    date: new Date(scheduledLatest.release).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+    date: releaseDate(scheduledLatest).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
     tag: 'NEW',
     tagColor: 'bg-orange-100 text-orange-700',
     title: scheduledLatest.title,
@@ -110,7 +113,7 @@ const Dashboard = () => {
       {(() => {
         const next = getNextUpdate();
         if (next) {
-          const d = new Date(next.release + 'T00:00:00');
+          const d = releaseDate(next);
           const label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
           return (
             <div className="bg-gradient-to-r from-[#6B3FA0] to-[#5A2E8E] px-4 py-2.5 flex items-center justify-center space-x-2">
@@ -157,11 +160,11 @@ const Dashboard = () => {
               </div>
               <div className="bg-amber-50 rounded-xl p-4">
                 <h3 className="font-bold text-amber-600 mb-1">Step 3: Explore Your Bonuses</h3>
-                <p>You have access to the <strong>Extended Protocol</strong> (180 days of recipes), <strong>Year-End Challenge</strong>, and bonus content like Sleep Guide, Journal & Recipes.</p>
+                <p>You have access to the <strong>Extended Protocol</strong> (180 days of recipes), <strong>97-Day Finish Line</strong>, and bonus content like Sleep Guide, Journal & Recipes.</p>
               </div>
               <div className="bg-purple-50 rounded-xl p-4">
                 <h3 className="font-bold text-purple-600 mb-1">Step 4: Use Your Upgrades</h3>
-                <p>In the bottom menu, access your activated upgrades: <strong>7X Accelerator</strong> (gut health), <strong>Hormonal Balance</strong>, and <strong>Anti-Sagging Skin</strong>. Each has its own multi-week protocol.</p>
+                <p>In the bottom menu, access your activated upgrades: <strong>7X Accelerator</strong> (7 daily actions and guided workouts), <strong>Hormonal Balance</strong>, and <strong>Anti-Sagging Skin</strong>. Each has its own multi-week protocol.</p>
               </div>
               <div className="bg-rose-50 rounded-xl p-4">
                 <h3 className="font-bold text-rose-600 mb-1">New Content Every Week</h3>
@@ -173,13 +176,13 @@ const Dashboard = () => {
               <h3 className="font-bold text-gray-700 text-sm mb-2">Measurement Units</h3>
               <div className="flex rounded-xl border border-gray-200 overflow-hidden">
                 <button
-                  onClick={() => { setUnits('imperial'); window.location.reload(); }}
+                  onClick={() => { switchUnits('imperial'); window.location.reload(); }}
                   className={`flex-1 py-2.5 text-xs font-bold transition-all ${units === 'imperial' ? 'bg-[#6B3FA0] text-white' : 'bg-white text-gray-500'}`}
                 >
                   lbs / oz
                 </button>
                 <button
-                  onClick={() => { setUnits('metric'); window.location.reload(); }}
+                  onClick={() => { switchUnits('metric'); window.location.reload(); }}
                   className={`flex-1 py-2.5 text-xs font-bold transition-all ${units === 'metric' ? 'bg-[#6B3FA0] text-white' : 'bg-white text-gray-500'}`}
                 >
                   kg / ml
@@ -199,7 +202,7 @@ const Dashboard = () => {
           <h1 className="text-2xl font-bold text-gray-900">
             {greeting}{displayName ? `, ${displayName}` : ''}
           </h1>
-          <p className="text-gray-500 text-sm mt-0.5">Day {completedCount + 1} of your journey</p>
+          <p className="text-gray-500 text-sm mt-0.5">{completedCount >= 30 ? '30-day protocol complete' : `Day ${completedCount + 1} of your journey`}</p>
         </div>
         <div className="flex items-center space-x-2">
           <button onClick={() => setShowHelp(true)} className="p-2 rounded-full bg-gray-50 border border-gray-100 hover:bg-gray-100 transition-all">
@@ -238,8 +241,8 @@ const Dashboard = () => {
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center space-x-2">
                   <Megaphone size={13} className="text-[#6B3FA0]" />
-                  <span className={`text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full ${latestUpdate.tagColor}`}>{latestUpdate.tag}</span>
-                  <span className="text-[10px] text-gray-400 font-medium">{latestUpdate.date}</span>
+                  <span className={`text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full ${latestUpdate.tagColor}`}>{latestUpdate.tag}</span>
+                  <span className="text-[11px] text-gray-500 font-medium">{latestUpdate.date}</span>
                 </div>
                 <button onClick={() => dismissUpdate(latestUpdate.id)} className="p-1 rounded-full hover:bg-gray-100 transition-all">
                   <X size={14} className="text-gray-300" />
@@ -268,10 +271,10 @@ const Dashboard = () => {
           <div className="absolute top-0 right-0 w-40 h-40 bg-[#D4874D] rounded-full blur-3xl opacity-15 -mr-10 -mt-10" />
           <div className="relative z-10">
             <div className="flex items-center space-x-2 mb-2">
-              <span className="text-[9px] font-bold uppercase tracking-widest text-[#D4874D] bg-[#D4874D]/10 px-2 py-0.5 rounded-full">You unlocked this</span>
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#D4874D] bg-[#D4874D]/10 px-2 py-0.5 rounded-full">You unlocked this</span>
             </div>
             <h3 className="font-bold text-white text-base mb-1">Continue with the 180-Day Protocol</h3>
-            <p className="text-[11px] text-gray-400 leading-relaxed mb-3">You completed your 30 days — don't stop now. The Extended Protocol has 180 days of new shots, recipes, and challenges. Most results appear in months 2-3.</p>
+            <p className="text-[11px] text-gray-300 leading-relaxed mb-3">You completed your 30 days — don't stop now. The Extended Protocol has 180 days of new shots, recipes, and challenges. Most results appear in months 2-3.</p>
             <div className="flex items-center space-x-1.5 text-xs font-bold text-[#D4874D]">
               <span>Start Extended Protocol</span>
               <ArrowRight size={13} />
@@ -285,7 +288,7 @@ const Dashboard = () => {
         <div className="absolute top-0 right-0 w-40 h-40 bg-white rounded-full blur-3xl opacity-5 -mr-10 -mt-10" />
         <div className="relative z-10">
           <div className="flex items-center space-x-2 mb-2">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-white/70 bg-white/15 px-2.5 py-0.5 rounded-full">Start Here</span>
+            <span className="text-[11px] font-bold uppercase tracking-widest text-white/70 bg-white/15 px-2.5 py-0.5 rounded-full">Start Here</span>
           </div>
           <h2 className="font-bold text-lg mb-1">Your 30-Day AlkaLean Protocol</h2>
           <p className="text-white/70 text-xs leading-relaxed">Follow your daily shot recipe below. Mark each day complete to build your streak and unlock badges.</p>
@@ -322,7 +325,7 @@ const Dashboard = () => {
           <span className="text-lg">{phaseForDay(completedCount + 1).icon}</span>
           <div>
             <p className="text-xs font-bold text-gray-900">{phaseForDay(completedCount + 1).name}</p>
-            <p className="text-[10px] text-gray-400">{phaseForDay(completedCount + 1).range}</p>
+            <p className="text-[11px] text-gray-500">{phaseForDay(completedCount + 1).range}</p>
           </div>
         </div>
       </div>
@@ -372,7 +375,7 @@ const Dashboard = () => {
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 mb-5">
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-bold text-gray-900">Day {selectedDay} Protocol</h2>
-          <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider bg-gradient-to-r ${phaseForDay(selectedDay).color} text-white`}>
+          <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider bg-gradient-to-r ${phaseForDay(selectedDay).color} text-white`}>
             {protocol.phase}
           </span>
         </div>
@@ -381,6 +384,7 @@ const Dashboard = () => {
           <p className="text-sm font-semibold text-gray-800 leading-relaxed">
             {convertRecipeUnits(protocol.recipe, units)}
           </p>
+          <Cautions text={protocol.recipe} />
         </div>
 
         <div className="mb-5">
@@ -434,7 +438,7 @@ const Dashboard = () => {
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 mb-5">
         <div className="flex justify-between items-center mb-3">
           <h3 className="font-bold text-gray-900 text-sm">Daily Habits</h3>
-          <span className="text-xs text-gray-400 font-bold">
+          <span className="text-xs text-gray-500 font-bold">
             {Object.values(progress.dailyHabits || {}).filter(Boolean).length}/3
           </span>
         </div>
@@ -452,7 +456,7 @@ const Dashboard = () => {
               }`}
             >
               <span className={progress.dailyHabits?.[h.id] ? 'text-[#6B3FA0]' : h.color}>{h.icon}</span>
-              <span className={`text-[10px] font-bold ${progress.dailyHabits?.[h.id] ? 'text-[#6B3FA0]' : 'text-gray-500'}`}>{h.label}</span>
+              <span className={`text-[11px] font-bold ${progress.dailyHabits?.[h.id] ? 'text-[#6B3FA0]' : 'text-gray-500'}`}>{h.label}</span>
             </button>
           ))}
         </div>
@@ -466,19 +470,19 @@ const Dashboard = () => {
         <div className="grid grid-cols-4 gap-2">
           <div className="text-center p-2 bg-[#F0ECF9] rounded-xl">
             <p className="text-lg font-black text-[#6B3FA0]">{completedCount}</p>
-            <p className="text-[9px] text-gray-500 font-bold">Days Done</p>
+            <p className="text-[11px] text-gray-500 font-bold">Days Done</p>
           </div>
           <div className="text-center p-2 bg-orange-50 rounded-xl">
             <p className="text-lg font-black text-orange-600">{progress.streak}</p>
-            <p className="text-[9px] text-gray-500 font-bold">Streak</p>
+            <p className="text-[11px] text-gray-500 font-bold">Streak</p>
           </div>
           <div className="text-center p-2 bg-blue-50 rounded-xl">
             <p className="text-lg font-black text-blue-600">{hydration.glasses}</p>
-            <p className="text-[9px] text-gray-500 font-bold">Water</p>
+            <p className="text-[11px] text-gray-500 font-bold">Water</p>
           </div>
           <div className="text-center p-2 bg-purple-50 rounded-xl">
             <p className="text-lg font-black text-purple-600">{(progress.badges || []).length}</p>
-            <p className="text-[9px] text-gray-500 font-bold">Badges</p>
+            <p className="text-[11px] text-gray-500 font-bold">Badges</p>
           </div>
         </div>
       </div>
@@ -500,11 +504,11 @@ const Dashboard = () => {
                 <div className="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center"><Flame size={16} className="text-emerald-600" /></div>
                 <div className="text-left">
                   <p className="text-xs font-bold text-gray-900">7X Accelerator</p>
-                  <p className="text-[10px] text-gray-500">60-day gut health protocol</p>
+                  <p className="text-[11px] text-gray-500">7 daily actions, guided workouts, 60 days</p>
                 </div>
               </div>
               <div className="flex items-center space-x-1.5">
-                <span className="text-[9px] font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">ACTIVE</span>
+                <span className="text-[11px] font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">ACTIVE</span>
                 <ArrowRight size={14} className="text-gray-400" />
               </div>
             </button>
@@ -515,11 +519,11 @@ const Dashboard = () => {
                 <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center"><Droplets size={16} className="text-purple-600" /></div>
                 <div className="text-left">
                   <p className="text-xs font-bold text-gray-900">Hormonal Balance</p>
-                  <p className="text-[10px] text-gray-500">45-day hormonal protocol</p>
+                  <p className="text-[11px] text-gray-500">45-day hormonal protocol</p>
                 </div>
               </div>
               <div className="flex items-center space-x-1.5">
-                <span className="text-[9px] font-bold text-purple-600 bg-purple-100 px-2 py-0.5 rounded-full">ACTIVE</span>
+                <span className="text-[11px] font-bold text-purple-600 bg-purple-100 px-2 py-0.5 rounded-full">ACTIVE</span>
                 <ArrowRight size={14} className="text-gray-400" />
               </div>
             </button>
@@ -530,11 +534,11 @@ const Dashboard = () => {
                 <div className="w-8 h-8 bg-rose-100 rounded-lg flex items-center justify-center"><Sparkles size={16} className="text-rose-600" /></div>
                 <div className="text-left">
                   <p className="text-xs font-bold text-gray-900">Anti-Sagging Skin</p>
-                  <p className="text-[10px] text-gray-500">60-day collagen protocol</p>
+                  <p className="text-[11px] text-gray-500">60-day collagen protocol</p>
                 </div>
               </div>
               <div className="flex items-center space-x-1.5">
-                <span className="text-[9px] font-bold text-rose-600 bg-rose-100 px-2 py-0.5 rounded-full">ACTIVE</span>
+                <span className="text-[11px] font-bold text-rose-600 bg-rose-100 px-2 py-0.5 rounded-full">ACTIVE</span>
                 <ArrowRight size={14} className="text-gray-400" />
               </div>
             </button>
@@ -552,10 +556,10 @@ const Dashboard = () => {
           <div className="relative z-10 flex items-center justify-between">
             <div>
               <div className="flex items-center space-x-2 mb-1">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-[#D4874D] bg-[#D4874D]/10 px-2 py-0.5 rounded-full">180 Days</span>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#D4874D] bg-[#D4874D]/10 px-2 py-0.5 rounded-full">180 Days</span>
               </div>
               <h3 className="font-bold text-white text-sm">Extended Protocol</h3>
-              <p className="text-[11px] text-gray-400 mt-0.5">Daily shots, recipes & challenges that never repeat.</p>
+              <p className="text-[11px] text-gray-300 mt-0.5">Daily shots, recipes & challenges that never repeat.</p>
             </div>
             <ArrowRight size={18} className="text-[#D4874D] flex-shrink-0 ml-3" />
           </div>
@@ -569,11 +573,11 @@ const Dashboard = () => {
           <div className="relative z-10 flex items-center justify-between">
             <div>
               <div className="flex items-center space-x-2 mb-1">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-red-300 bg-red-500/20 px-2 py-0.5 rounded-full">Bonus</span>
-                <span className="text-[9px] font-bold uppercase tracking-widest text-green-300 bg-green-500/20 px-2 py-0.5 rounded-full">Oct-Dec</span>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-red-300 bg-red-500/20 px-2 py-0.5 rounded-full">Bonus</span>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-green-300 bg-green-500/20 px-2 py-0.5 rounded-full">97 Days</span>
               </div>
-              <h3 className="font-bold text-white text-sm">Year-End Finish Line Protocol</h3>
-              <p className="text-[11px] text-gray-400 mt-0.5">97 daily missions to close the year as your best self.</p>
+              <h3 className="font-bold text-white text-sm">{isYearEndSeason() ? 'Year-End Finish Line Protocol' : '97-Day Finish Line Protocol'}</h3>
+              <p className="text-[11px] text-gray-500 mt-0.5">One small mission a day for 97 days.</p>
             </div>
             <ArrowRight size={18} className="text-red-300 flex-shrink-0 ml-3" />
           </div>
@@ -589,6 +593,8 @@ const Dashboard = () => {
       </div>
 
       {/* Quick Access Grid */}
+      <BonusLinks title="Your gifts" ids={['waist', 'glow']} />
+
       <h3 className="font-bold text-gray-900 text-sm mb-3 px-1">Bonus Content</h3>
       <div className="grid grid-cols-2 gap-3 mb-5">
         {[

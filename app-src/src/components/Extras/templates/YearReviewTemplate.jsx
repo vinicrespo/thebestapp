@@ -2,25 +2,24 @@ import React, { useMemo } from 'react';
 import { ChevronLeft, Trophy, Calendar, Flame, Star, TrendingUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { getReleasedUpdates } from '../../../data/updateSchedule';
+import { getProgress } from '../../../utils/storage';
 
 const YearReviewTemplate = ({ update }) => {
   const navigate = useNavigate();
 
   const stats = useMemo(() => {
     const released = getReleasedUpdates();
-    const progress = JSON.parse(localStorage.getItem('alkalean_progress') || '{}');
-    const photos = JSON.parse(localStorage.getItem('alkalean_photos') || '[]');
+    const photos = JSON.parse(localStorage.getItem('alkalean_photo_journal') || '[]');
     const energy = JSON.parse(localStorage.getItem('alkalean_energy_tracker') || '[]');
     const mood = JSON.parse(localStorage.getItem('alkalean_mood_tracker') || '[]');
     const measurements = JSON.parse(localStorage.getItem('alkalean_body_measurements') || '[]');
-    const habits = JSON.parse(localStorage.getItem('alkalean_habits') || '{}');
 
     let challengeDays = 0;
     released.filter(u => u.type === 'challenge').forEach(u => {
       try { const c = JSON.parse(localStorage.getItem(`alkalean_challenge_${u.id}`) || '[]'); challengeDays += c.length; } catch {}
     });
 
-    const daysTracked = Object.keys(progress).filter(k => k.startsWith('day_')).length;
+    const daysTracked = getProgress().completedDays.length;
 
     return {
       featuresUnlocked: released.length,

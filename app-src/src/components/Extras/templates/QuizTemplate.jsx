@@ -64,7 +64,7 @@ const QuizTemplate = ({ update }) => {
         <button onClick={startQuiz} className="w-full bg-[#6B3FA0] text-white font-semibold py-4 rounded-xl flex items-center justify-center space-x-2">
           <span>Start Quiz</span> <ArrowRight size={16} />
         </button>
-        <p className="text-xs text-gray-400 text-center mt-3">{content.questions.length} questions · 2 minutes</p>
+        <p className="text-xs text-gray-500 text-center mt-3">{content.questions.length} questions · 2 minutes</p>
       </div>
     );
   }

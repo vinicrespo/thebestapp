@@ -107,14 +107,14 @@ const ProgressTracker = () => {
           <div className="bg-[#F0ECF9] p-2.5 rounded-full text-[#6B3FA0] mb-2">
             <Scale size={20} />
           </div>
-          <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider mb-1">Current</p>
+          <p className="text-[11px] text-gray-500 font-bold uppercase tracking-wider mb-1">Current</p>
           <p className="text-2xl font-black text-gray-900">{latestWeight.toFixed(1)} <span className="text-xs font-normal text-gray-400">{wLabel}</span></p>
         </div>
         <div className="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col items-center text-center">
           <div className="bg-[#FEF0E4] p-2.5 rounded-full text-[#D4874D] mb-2">
             <Target size={20} />
           </div>
-          <p className="text-[10px] text-gray-500 font-bold uppercase tracking-wider mb-1">Goal</p>
+          <p className="text-[11px] text-gray-500 font-bold uppercase tracking-wider mb-1">Goal</p>
           <p className="text-2xl font-black text-gray-900">{goalWeight || '—'} <span className="text-xs font-normal text-gray-400">{wLabel}</span></p>
         </div>
       </div>
@@ -137,7 +137,7 @@ const ProgressTracker = () => {
           />
         </div>
 
-        <div className="flex justify-between text-[10px] font-bold text-gray-400 uppercase">
+        <div className="flex justify-between text-[11px] font-bold text-gray-400 uppercase">
           <span>Start: {startWeight}</span>
           <span>Goal: {goalWeight || '—'}</span>
         </div>
@@ -164,7 +164,7 @@ const ProgressTracker = () => {
 
         <div className="relative z-10">
           <h3 className="font-bold text-lg mb-1">Log Today's Weight</h3>
-          <p className="text-gray-400 text-sm mb-4">Consistency is the key to breaking plateaus.</p>
+          <p className="text-gray-300 text-sm mb-4">Consistency is the key to breaking plateaus.</p>
 
           <form onSubmit={handleLogWeight} className="flex gap-2">
             <input

@@ -153,7 +153,7 @@ const PhotoJournal = () => {
                   <button
                     key={l}
                     onClick={() => setLabel(l)}
-                    className={`px-3 py-1.5 text-[10px] font-bold capitalize transition-all ${label === l ? 'bg-[#6B3FA0] text-white' : 'bg-white text-gray-500'}`}
+                    className={`px-3 py-1.5 text-[11px] font-bold capitalize transition-all ${label === l ? 'bg-[#6B3FA0] text-white' : 'bg-white text-gray-500'}`}
                   >
                     {l}
                   </button>
@@ -195,15 +195,15 @@ const PhotoJournal = () => {
                   <div className="grid grid-cols-3 gap-3 text-center">
                     <div>
                       <p className="text-lg font-black text-[#6B3FA0]">{photos.length}</p>
-                      <p className="text-[9px] text-gray-500 font-bold">Photos</p>
+                      <p className="text-[11px] text-gray-500 font-bold">Photos</p>
                     </div>
                     <div>
                       <p className="text-lg font-black text-[#D4874D]">{daysBetween(photos[photos.length - 1].date, photos[0].date)}</p>
-                      <p className="text-[9px] text-gray-500 font-bold">Days Tracked</p>
+                      <p className="text-[11px] text-gray-500 font-bold">Days Tracked</p>
                     </div>
                     <div>
                       <p className="text-lg font-black text-emerald-600">{new Set(photos.map(p => p.label)).size}</p>
-                      <p className="text-[9px] text-gray-500 font-bold">Angles</p>
+                      <p className="text-[11px] text-gray-500 font-bold">Angles</p>
                     </div>
                   </div>
                 </div>
@@ -219,7 +219,7 @@ const PhotoJournal = () => {
                   >
                     <img src={photo.data} alt="" className="w-full h-full object-cover" />
                     <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-1.5">
-                      <p className="text-[9px] text-white font-bold">{formatDate(photo.date)}</p>
+                      <p className="text-[11px] text-white font-bold">{formatDate(photo.date)}</p>
                       <p className="text-[8px] text-white/60 capitalize">{photo.label}</p>
                     </div>
                   </button>
@@ -237,34 +237,34 @@ const PhotoJournal = () => {
             <div className="grid grid-cols-2 gap-3">
               {/* Before */}
               <div>
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 text-center">Before</p>
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2 text-center">Before</p>
                 {compareA && photoById(compareA) ? (
                   <div className="relative aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#6B3FA0]/20">
                     <img src={photoById(compareA).data} alt="" className="w-full h-full object-cover" />
                     <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-2">
-                      <p className="text-[10px] text-white font-bold">{formatDate(photoById(compareA).date)}</p>
+                      <p className="text-[11px] text-white font-bold">{formatDate(photoById(compareA).date)}</p>
                     </div>
                   </div>
                 ) : (
                   <div className="aspect-[3/4] rounded-xl bg-gray-50 border-2 border-dashed border-gray-200 flex items-center justify-center">
-                    <p className="text-xs text-gray-400">Select</p>
+                    <p className="text-xs text-gray-500">Select</p>
                   </div>
                 )}
               </div>
 
               {/* After */}
               <div>
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2 text-center">After</p>
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2 text-center">After</p>
                 {compareB && photoById(compareB) ? (
                   <div className="relative aspect-[3/4] rounded-xl overflow-hidden border-2 border-[#D4874D]/20">
                     <img src={photoById(compareB).data} alt="" className="w-full h-full object-cover" />
                     <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-2">
-                      <p className="text-[10px] text-white font-bold">{formatDate(photoById(compareB).date)}</p>
+                      <p className="text-[11px] text-white font-bold">{formatDate(photoById(compareB).date)}</p>
                     </div>
                   </div>
                 ) : (
                   <div className="aspect-[3/4] rounded-xl bg-gray-50 border-2 border-dashed border-gray-200 flex items-center justify-center">
-                    <p className="text-xs text-gray-400">Select</p>
+                    <p className="text-xs text-gray-500">Select</p>
                   </div>
                 )}
               </div>

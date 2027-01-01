@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Auth from './components/Auth';
 import Onboarding from './components/Onboarding';
 import Dashboard from './components/Dashboard';
-import GutHealth from './components/Modules/GutHealth';
+import Cellulite from './components/Modules/programs/Cellulite';
+import Guide from './components/Modules/programs/Guide';
+import Accelerator from './components/Modules/accelerator/Accelerator';
 import HormonalShot from './components/Modules/HormonalShot';
 import SkinCare from './components/Modules/SkinCare';
 import ProgressTracker from './components/Modules/ProgressTracker';
@@ -22,6 +24,12 @@ import FeaturesList from './components/FeaturesList';
 import BottomNav from './components/Layout/BottomNav';
 import ChatBot from './components/ChatBot';
 import { getProfile } from './utils/storage';
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  return null;
+};
 
 const App = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -44,6 +52,7 @@ const App = () => {
 
   return (
     <Router basename="/app">
+      <ScrollToTop />
       <div className="min-h-screen bg-[#F9F7FC] flex flex-col max-w-md mx-auto shadow-xl relative">
         <div className="flex-1 overflow-y-auto pb-20">
           <Routes>
@@ -54,7 +63,9 @@ const App = () => {
             ) : (
               <>
                 <Route path="/" element={<Dashboard />} />
-                <Route path="/gut" element={<GutHealth />} />
+                <Route path="/gut" element={<Accelerator />} />
+                <Route path="/cellulite" element={<Cellulite />} />
+                <Route path="/guide/:id" element={<Guide />} />
                 <Route path="/hormones" element={<HormonalShot />} />
                 <Route path="/skin" element={<SkinCare />} />
                 <Route path="/progress" element={<ProgressTracker />} />

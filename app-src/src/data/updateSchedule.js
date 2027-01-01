@@ -979,10 +979,12 @@ export const EXISTING_FEATURES = [
   { id: 'diagnostic', title: 'Results Diagnostic', desc: 'Completed 30 days without results? Find out why.', path: '/diagnostic', icon: 'ClipboardCheck', iconColor: 'text-purple-600', bg: 'bg-purple-50', border: 'border-purple-100', release: '2026-10-01' },
 ];
 
+export const releaseDate = (u) => new Date(u.release + 'T00:00:00');
+
 export function getReleasedUpdates() {
   const now = new Date();
   now.setHours(23, 59, 59);
-  return UPDATES.filter(u => new Date(u.release) <= now);
+  return UPDATES.filter(u => releaseDate(u) <= now);
 }
 
 export function getLatestUpdate() {
@@ -993,16 +995,16 @@ export function getLatestUpdate() {
 export function getNextUpdate() {
   const now = new Date();
   now.setHours(23, 59, 59);
-  return UPDATES.find(u => new Date(u.release) > now) || null;
+  return UPDATES.find(u => releaseDate(u) > now) || null;
 }
 
 export function getUpdatesByMonth() {
   const now = new Date();
   now.setHours(23, 59, 59);
-  const released = UPDATES.filter(u => new Date(u.release) <= now);
+  const released = UPDATES.filter(u => releaseDate(u) <= now);
   const months = {};
   released.forEach(u => {
-    const d = new Date(u.release);
+    const d = releaseDate(u);
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     const label = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
     if (!months[key]) months[key] = { label, items: [] };

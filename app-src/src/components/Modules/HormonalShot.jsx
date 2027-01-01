@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { getProfile, getUnits } from '../../utils/storage';
+import { getProfile, getUnits, localDate } from '../../utils/storage';
 import { getHormonalCalculator } from '../../utils/protocol';
 import { getHormonalDayContent, HORMONAL_CYCLES, SYMPTOM_CATEGORIES } from '../../utils/hormonalProtocol';
 import { Droplet, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Lightbulb, Check, Activity, BookOpen, UtensilsCrossed, ListChecks } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import BonusLinks from './programs/BonusLinks';
+import Cautions from './programs/Cautions';
 
 const STORAGE_KEY = 'alkalean_hormonal_progress';
 
@@ -20,38 +22,44 @@ const HormonalShot = () => {
   const [profile, setProfile] = useState(null);
   const [selectedDay, setSelectedDay] = useState(1);
   const [activeSection, setActiveSection] = useState(null);
-  const [completedChecklist, setCompletedChecklist] = useState({});
+  const [ticks, setTicks] = useState({});
   const [symptoms, setSymptoms] = useState({});
+  const [pastSymptoms, setPastSymptoms] = useState([]);
   const [showSymptoms, setShowSymptoms] = useState(false);
   const [showCycles, setShowCycles] = useState(false);
 
   useEffect(() => {
     setProfile(getProfile());
     const progress = getHormonalProgress();
-    const today = new Date().toISOString().split('T')[0];
+    const today = localDate();
     if (progress.lastDate === today) {
-      setCompletedChecklist(progress.checklist || {});
-      setSymptoms(progress.symptoms || {});
+      setTicks(progress.ticks || (progress.checklist ? { [progress.day || 1]: progress.checklist } : {}));
       setSelectedDay(progress.day || 1);
     } else {
-      setCompletedChecklist({});
+      setTicks(progress.ticks || {});
       const newDay = Math.min((progress.day || 0) + 1, 45);
       setSelectedDay(newDay);
-      saveHormonalProgress({ ...progress, day: newDay, lastDate: today, checklist: {} });
+      saveHormonalProgress({ ...progress, day: newDay, lastDate: today });
     }
+    setSymptoms((progress.symptomLog || {})[today] || {});
+    setPastSymptoms(Object.entries(progress.symptomLog || {}).filter(([d]) => d < today).sort(([a], [b]) => a.localeCompare(b)));
   }, []);
+
+  const completedChecklist = ticks[selectedDay] || {};
 
   const toggleCheck = (idx) => {
     const next = { ...completedChecklist, [idx]: !completedChecklist[idx] };
-    setCompletedChecklist(next);
-    saveHormonalProgress({ ...getHormonalProgress(), checklist: next });
+    const nextTicks = { ...ticks, [selectedDay]: next };
+    setTicks(nextTicks);
+    saveHormonalProgress({ ...getHormonalProgress(), ticks: nextTicks });
   };
 
   const rateSymptom = (id) => {
     const current = symptoms[id] || 0;
     const next = { ...symptoms, [id]: current >= 5 ? 0 : current + 1 };
     setSymptoms(next);
-    saveHormonalProgress({ ...getHormonalProgress(), symptoms: next });
+    const saved = getHormonalProgress();
+    saveHormonalProgress({ ...saved, symptomLog: { ...saved.symptomLog, [localDate()]: next } });
   };
 
   const content = getHormonalDayContent(selectedDay);
@@ -64,7 +72,7 @@ const HormonalShot = () => {
       </button>
 
       <div className="mb-5">
-        <h1 className="text-2xl font-bold text-gray-900">Hormonal Shot App</h1>
+        <h1 className="text-2xl font-bold text-gray-900">Hormonal Balance</h1>
         <p className="text-gray-500 text-sm">45-Day Hormonal Balance Protocol</p>
       </div>
 
@@ -75,7 +83,7 @@ const HormonalShot = () => {
           <div className="relative z-10">
             <div className="flex items-center space-x-2 mb-3">
               <Droplet size={20} className="text-pink-300" />
-              <h2 className="font-bold text-sm">Your Personalized Dosage</h2>
+              <h2 className="font-bold text-sm">Your Starting Amounts</h2>
             </div>
             <p className="text-sm text-purple-200 leading-relaxed bg-white/10 p-3 rounded-xl">
               {getHormonalCalculator(Number(profile.weight), Number(profile.age), getUnits())}
@@ -93,15 +101,15 @@ const HormonalShot = () => {
               <span className="text-2xl">{content.cycle.icon}</span>
               <div>
                 <h2 className="font-bold text-purple-400 text-sm">{content.cycle.name}</h2>
-                <p className="text-[10px] text-gray-400">{content.cycle.range}</p>
+                <p className="text-[11px] text-gray-300">{content.cycle.range}</p>
               </div>
             </div>
-            <span className="text-xs font-bold text-gray-500">{selectedDay}/45</span>
+            <span className="text-xs font-bold text-gray-300">{selectedDay}/45</span>
           </div>
           <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden">
             <div className="bg-gradient-to-r from-purple-500 to-pink-400 h-full rounded-full transition-all duration-700" style={{ width: `${(selectedDay / 45) * 100}%` }} />
           </div>
-          <p className="text-xs text-gray-400 mt-3 leading-relaxed">{content.cycle.desc}</p>
+          <p className="text-xs text-gray-300 mt-3 leading-relaxed">{content.cycle.desc}</p>
         </div>
       </div>
 
@@ -122,7 +130,7 @@ const HormonalShot = () => {
                   <span className="text-lg">{cycle.icon}</span>
                   <div className="flex-1">
                     <p className={`text-xs font-bold ${isActive ? 'text-purple-600' : isDone ? 'text-[#6B3FA0]' : 'text-gray-500'}`}>{cycle.name}</p>
-                    <p className="text-[10px] text-gray-400">{cycle.range}</p>
+                    <p className="text-[11px] text-gray-500">{cycle.range}</p>
                   </div>
                   {isDone && <Check size={14} className="text-[#6B3FA0]" />}
                   {isActive && <div className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />}
@@ -140,7 +148,7 @@ const HormonalShot = () => {
         </button>
         <div className="text-center">
           <span className="text-2xl font-black text-gray-900">Day {selectedDay}</span>
-          <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">{content.cycle.name}</p>
+          <p className="text-[11px] text-gray-500 font-bold uppercase tracking-wider">{content.cycle.name}</p>
         </div>
         <button onClick={() => setSelectedDay(d => Math.min(45, d + 1))} disabled={selectedDay >= 45} className="p-2 rounded-full hover:bg-gray-100 disabled:opacity-30">
           <ChevronRight size={20} className="text-gray-600" />
@@ -154,6 +162,7 @@ const HormonalShot = () => {
           <h3 className="font-bold text-gray-900 text-sm">Morning Hormonal Shot</h3>
         </div>
         <p className="text-sm text-gray-700 leading-relaxed bg-white/60 p-4 rounded-xl border border-purple-200/20">{content.shot}</p>
+        <Cautions text={content.shot} />
       </div>
 
       {/* Daily Routine Checklist */}
@@ -188,7 +197,7 @@ const HormonalShot = () => {
             <UtensilsCrossed size={18} className="text-[#6B3FA0]" />
             <div className="text-left">
               <h3 className="font-bold text-gray-900 text-sm">{content.recipe.title}</h3>
-              <p className="text-[10px] text-gray-400 font-bold uppercase">{content.recipe.category} · {content.recipe.time}</p>
+              <p className="text-[11px] text-gray-500 font-bold uppercase">{content.recipe.category} · {content.recipe.time}</p>
             </div>
           </div>
           {activeSection === 'recipe' ? <ChevronUp size={16} className="text-gray-400" /> : <ChevronDown size={16} className="text-gray-400" />}
@@ -196,6 +205,7 @@ const HormonalShot = () => {
         {activeSection === 'recipe' && (
           <div className="px-5 pb-5 border-t border-gray-100 pt-4">
             <p className="text-sm text-gray-600 leading-relaxed">{content.recipe.desc}</p>
+            <Cautions text={content.recipe.desc} />
           </div>
         )}
       </div>
@@ -207,7 +217,7 @@ const HormonalShot = () => {
             <BookOpen size={18} className="text-indigo-500" />
             <div className="text-left">
               <h3 className="font-bold text-gray-900 text-sm">{content.education.title}</h3>
-              <p className="text-[10px] text-gray-400 font-bold uppercase">Learn</p>
+              <p className="text-[11px] text-gray-500 font-bold uppercase">Learn</p>
             </div>
           </div>
           {activeSection === 'edu' ? <ChevronUp size={16} className="text-gray-400" /> : <ChevronDown size={16} className="text-gray-400" />}
@@ -218,6 +228,8 @@ const HormonalShot = () => {
           </div>
         )}
       </div>
+
+      <BonusLinks title="Your bonuses" ids={['desire', 'coffee', 'cream']} />
 
       {/* Symptom Tracker */}
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
@@ -230,10 +242,11 @@ const HormonalShot = () => {
         </button>
         {showSymptoms && (
           <div className="px-4 pb-4 border-t border-gray-100 pt-3">
-            <p className="text-xs text-gray-500 mb-3">Rate each symptom 0-5 (tap to cycle). Track weekly to see hormonal improvements.</p>
+            <p className="text-xs text-gray-500 mb-3">Tap to rate each symptom from 0 to 5. Do it once a week and compare with where you started.</p>
             <div className="grid grid-cols-2 gap-2">
               {SYMPTOM_CATEGORIES.map(s => {
                 const level = symptoms[s.id] || 0;
+                const first = pastSymptoms.find(([, v]) => v[s.id] > 0)?.[1][s.id];
                 return (
                   <button key={s.id} onClick={() => rateSymptom(s.id)} className={`p-3 rounded-xl border-2 text-left transition-all ${level > 0 ? 'border-purple-200 bg-purple-50' : 'border-gray-100 bg-gray-50'}`}>
                     <div className="flex items-center justify-between mb-1">
@@ -245,7 +258,7 @@ const HormonalShot = () => {
                       </div>
                     </div>
                     <p className="text-xs font-bold text-gray-700">{s.label}</p>
-                    <p className="text-[10px] text-gray-400">{level}/5</p>
+                    <p className="text-[11px] text-gray-500">{level}/5{first ? `, started at ${first}` : ''}</p>
                   </button>
                 );
               })}
